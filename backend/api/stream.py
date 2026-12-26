@@ -1,6 +1,6 @@
 """The pipeline, narrated over server-sent events while it runs.
 
-`POST /api/hey-kivi/query` and `POST /api/transcripts` answer in one shot: you
+`POST /api/hey-semantic/query` and `POST /api/transcripts` answer in one shot: you
 send a question and some time later a result appears. That is the right shape
 for a client, but it makes the interesting part invisible - a question spends
 most of its wait inside one stage, and which stage that is happens to be the
@@ -31,7 +31,7 @@ from fastapi.responses import StreamingResponse
 from backend.config import get_settings
 from backend.api.transcripts import get_transcript as transcript_detail
 from backend.memory import extractor, store
-from backend.memory.heykivi import ask
+from backend.memory.heysemantic import ask
 from backend.memory.trace import Tracer
 from backend.models.schemas import QueryRequest, TranscriptIn
 

@@ -1,6 +1,6 @@
 # Corpus format
 
-The format for importing dictations into Kivi. This is what
+The format for importing dictations into SemanticAI. This is what
 `scripts/import_corpus.py` and `POST /api/corpus/import` accept.
 
 ---
@@ -32,7 +32,7 @@ The importer detects which one it is from the first non-whitespace character.
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `timestamp` | string | **yes** | ISO-8601, e.g. `2026-08-20T09:30:00`. A `Z` suffix or an offset is fine. |
-| `formatted_output` | string | **one of these two** | What Kivi typed — the polished text. `formatted_text` is accepted as an alias. |
+| `formatted_output` | string | **one of these two** | What SemanticAI typed — the polished text. `formatted_text` is accepted as an alias. |
 | `raw_asr` | string | **one of these two** | The unpolished speech recogniser output. |
 | `id` | string | recommended | Your identifier for the record. |
 | `application` | string | no | Where it was dictated: `Slack`, `Notes`, `Mail`, `Linear`, … |
@@ -96,13 +96,13 @@ upload, with `?process=true&reset=true` query parameters.
 
 ## What the system does not require
 
-There is no schema for *what a dictation is about*. Kivi does not need a
+There is no schema for *what a dictation is about*. SemanticAI does not need a
 `type`, a `topic`, an entity list, or any annotation: deciding what a dictation
 means, and whether any of it is worth remembering, is the system's job. The
 corpus is raw history.
 
 Nothing downstream is tuned to the development corpus. The suggested questions
-on the Hey Kivi screen, the People and Projects groupings on What Kivi Knows,
+on the Hey Semantic screen, the People and Projects groupings on What SemanticAI Knows,
 and the entity vocabulary used to parse questions are all derived at runtime
 from whatever has been imported.
 

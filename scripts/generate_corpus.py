@@ -266,7 +266,7 @@ def build_anchors(corpus: Corpus) -> None:
     """Twelve scenarios with known-correct outcomes.
 
     Each one is placed at a fixed time so the evaluation can assert exactly what
-    Kivi should end up believing.
+    SemanticAI should end up believing.
     """
     rng = corpus.rng
 
@@ -628,13 +628,13 @@ def build_anchors(corpus: Corpus) -> None:
         }
     )
 
-    # --- 11. a person Kivi has never heard of -----------------------------
+    # --- 11. a person SemanticAI has never heard of -----------------------------
     corpus.add_case(
         {
             "id": "eval_021",
             "category": "abstention",
             "question": "What did Gregor say about the roadmap?",
-            "expected_behavior": "Kivi has never heard of Gregor. Abstain.",
+            "expected_behavior": "SemanticAI has never heard of Gregor. Abstain.",
             "expect_abstain": True,
         }
     )

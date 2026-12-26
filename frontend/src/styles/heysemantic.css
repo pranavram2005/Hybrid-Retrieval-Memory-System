@@ -1,7 +1,7 @@
 /* ===========================================================================
- * Hey Kivi — the conversation surface.
+ * Hey Semantic — the conversation surface.
  *
- * A turn is a speaker plus a claim. Kivi's turns carry a mark on the left so
+ * A turn is a speaker plus a claim. SemanticAI's turns carry a mark on the left so
  * the column reads as one voice; yours sit right, in a bubble, so the exchange
  * is legible at a glance without either side being loud.
  *
@@ -10,7 +10,7 @@
  * ======================================================================== */
 
 /* ------------------------------------------------------------ identity */
-.kivi-mark {
+.semanticai-mark {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
@@ -22,7 +22,7 @@
   justify-content: center;
 }
 
-.kivi-mark__dot {
+.semanticai-mark__dot {
   width: 7px;
   height: 7px;
   border-radius: var(--r-pill);
@@ -57,7 +57,7 @@
   line-height: 1.55;
 }
 
-.turn--kivi {
+.turn--semanticai {
   /* The page scrolls a new reply to the top; leave it a little air. */
   scroll-margin-top: 18px;
   align-items: flex-start;
@@ -499,7 +499,7 @@
   color: var(--text-2);
 }
 
-/* What Kivi took from the dictation. */
+/* What SemanticAI took from the dictation. */
 .learned {
   display: grid;
   gap: 10px;

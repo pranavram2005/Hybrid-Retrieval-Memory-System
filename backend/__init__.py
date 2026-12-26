@@ -1,3 +1,3 @@
-"""Kivi Semantic Memory - backend package."""
+"""SemanticAI Semantic Memory - backend package."""
 
 __version__ = "1.0.0"

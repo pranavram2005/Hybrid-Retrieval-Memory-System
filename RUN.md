@@ -85,10 +85,10 @@ python scripts/seed.py
 Expected output (about a second for 500 records on a laptop):
 
 ```
-Kivi Semantic Memory - seeding
-  database   : .../data/kivi.db
+SemanticAI Semantic Memory - seeding
+  database   : .../data/semanticai.db
   llm        : heuristic (heuristic)
-  embeddings : hashing (kivi-hash-v1)
+  embeddings : hashing (semanticai-hash-v1)
 
 Importing 500 record(s) from development_corpus.jsonl...
 Processing 500 transcript(s) with the heuristic engine.
@@ -160,22 +160,22 @@ The dev server proxies `/api` to the backend, so no CORS setup is needed.
 
 ## 5. What to try
 
-The app opens on **Hey Kivi**. The suggested questions below the input are
-generated from the memories Kivi actually holds, so they stay meaningful if you
+The app opens on **Hey Semantic**. The suggested questions below the input are
+generated from the memories SemanticAI actually holds, so they stay meaningful if you
 import a different corpus.
 
 | # | Do this | What it demonstrates |
 | --- | --- | --- |
 | 1 | Ask **"What do I need to prepare for Sarah?"** | Multi-transcript reasoning. The answer combines separate dictations, and every memory used is listed underneath with the date and app it came from. |
-| 2 | Ask **"When is the Beacon empty-state walkthrough with Priya?"** | Corrections. Kivi answers **4 PM**. The original 3 PM dictation was superseded three days later. |
-| 3 | Ask **"When is Rahul's birthday?"** | Abstention. Kivi says it does not have that, and offers what it *does* know about Rahul instead of guessing. |
-| 4 | Ask **"When is my meeting with Tom about the Forge partner contract?"** | Conflict handling. Several live times exist with no correction between them; Kivi gives them all and says it is unsure rather than picking one. |
+| 2 | Ask **"When is the Beacon empty-state walkthrough with Priya?"** | Corrections. SemanticAI answers **4 PM**. The original 3 PM dictation was superseded three days later. |
+| 3 | Ask **"When is Rahul's birthday?"** | Abstention. SemanticAI says it does not have that, and offers what it *does* know about Rahul instead of guessing. |
+| 4 | Ask **"When is my meeting with Tom about the Forge partner contract?"** | Conflict handling. Several live times exist with no correction between them; SemanticAI gives them all and says it is unsure rather than picking one. |
 | 5 | Ask **"Draft a short message to Sarah about the meeting."** | Preferences. The draft is short, and names the stored preference it followed. (Preference *selection* is the weakest part of the offline engine — see Limitations in the README.) |
 | 6 | Ask **"Why do you think I owe Sarah the churn assumptions?"** | Provenance. The answer quotes the original dictation and names the memory and transcript ids. |
 | 7 | Click **Show working** under any answer | The retrieval ranking with per-signal scores, and which memories were used vs. merely retrieved. |
 | 8 | Go to **History**, open the entry *"Actually, move the Beacon empty-state walkthrough with Priya to Thursday at 4 PM."* | Shows the raw ASR, the formatted text, and the memory it produced. |
-| 9 | In **History**, type a new dictation and press Dictate | Live ingestion. Try *"Hmm, okay, give me a second."* — Kivi stores the transcript and records that it deliberately learned nothing. |
-| 10 | Go to **What Kivi Knows** | Kivi's understanding grouped by people, projects, upcoming, commitments and preferences. Use **Correct** and **Forget** on any memory. |
+| 9 | In **History**, type a new dictation and press Dictate | Live ingestion. Try *"Hmm, okay, give me a second."* — SemanticAI stores the transcript and records that it deliberately learned nothing. |
+| 10 | Go to **What SemanticAI Knows** | SemanticAI's understanding grouped by people, projects, upcoming, commitments and preferences. Use **Correct** and **Forget** on any memory. |
 | 11 | On that screen open **Replaced & forgotten** | Nothing is deleted. Superseded and forgotten memories are kept, and can be put back. |
 | 12 | Go to **Inspector** | The evaluation run with failures shown, corpus statistics, the query log, and a full provenance trace for any question you asked. |
 | 13 | Watch the line under any answer while it is still working | The pipeline narrates itself over server-sent events. Each step reports the moment it finishes, in a sentence built from the values it actually computed — *"Kept 8, dropped 31. Best score 1.959."* **show the numbers** on any step gives the raw facts and the candidate ranking behind it. |
@@ -220,7 +220,7 @@ python evaluation/run_extraction_eval.py
 
 A second, smaller suite that measures **only** extraction, against 40 dictations
 phrased unlike the development corpus. It answers the question the main suite
-cannot: how much of what a real user says would Kivi actually learn?
+cannot: how much of what a real user says would SemanticAI actually learn?
 
 Expect **62% recall offline** and **97% with an LLM configured** — the gap is
 the point, and it is why the README recommends a real model for your own corpus.
@@ -247,7 +247,7 @@ The offline engine is the default so the project runs anywhere. To use a real
 model, edit `.env`:
 
 ```env
-KIVI_LLM_PROVIDER=anthropic
+SEMANTIC_LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
@@ -264,7 +264,7 @@ first, so the stored result is identical either way. It turns a ~20 minute pass
 over 500 records into a few minutes against a remote model, and does nothing
 for the offline engine.
 
-| Provider | `KIVI_LLM_PROVIDER` | Key | Default model | Extra install |
+| Provider | `SEMANTIC_LLM_PROVIDER` | Key | Default model | Extra install |
 | --- | --- | --- | --- | --- |
 | Offline (default) | `heuristic` | none | — | none |
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` | `claude-opus-5` | already in requirements |
@@ -272,7 +272,7 @@ for the offline engine.
 | OpenAI | `openai` | `OPENAI_API_KEY` | `gpt-4o-mini` | `pip install openai` |
 | Google | `gemini` | `GOOGLE_API_KEY` | `gemini-flash-lite-latest` | `pip install google-genai` |
 
-Embeddings are configured separately with `KIVI_EMBEDDING_PROVIDER`
+Embeddings are configured separately with `SEMANTIC_EMBEDDING_PROVIDER`
 (`hashing` by default, or `openai` / `gemini` / `sentence-transformers`).
 
 If a provider is configured but unavailable — missing key, no network, a rate
@@ -375,7 +375,7 @@ You can also drag a `.jsonl` file at `POST /api/corpus/upload` via
 
 ---
 
-## 9. Inspecting what Kivi stored
+## 9. Inspecting what SemanticAI stored
 
 **In the app** — the Inspector screen: evaluation results, corpus statistics,
 the query log, and a provenance trace from any answer back to the words that
@@ -388,8 +388,8 @@ GET  /api/system/status          what is configured and what is stored
 GET  /api/memories?status=ACTIVE every current memory
 GET  /api/memories/{id}          one memory with its full audit trail
 GET  /api/transcripts/{id}       one dictation and everything learned from it
-GET  /api/hey-kivi/queries/{id}  one answer with its retrieval ranking
-GET  /api/hey-kivi/follow-ups    what to ask next, from a given answer's memories
+GET  /api/hey-semantic/queries/{id}  one answer with its retrieval ranking
+GET  /api/hey-semantic/follow-ups    what to ask next, from a given answer's memories
 GET  /api/transcripts/example    one dictation walked through to a stored vector
 POST /api/stream/ask             a question, narrated stage by stage (SSE)
 POST /api/stream/dictate         a dictation, narrated as it is learned (SSE)
@@ -407,12 +407,12 @@ curl -N -X POST http://127.0.0.1:8000/api/stream/ask \
   -d '{"question":"When is my meeting with Priya?"}'
 ```
 
-**Directly in SQLite** — `data/kivi.db` opens in any SQLite browser:
+**Directly in SQLite** — `data/semanticai.db` opens in any SQLite browser:
 
 ```sql
 SELECT type, status, COUNT(*) FROM memories GROUP BY type, status;
 
--- what Kivi decided NOT to remember, and why
+-- what SemanticAI decided NOT to remember, and why
 SELECT t.formatted_text, e.reason
 FROM memory_events e JOIN transcripts t ON t.id = e.transcript_id
 WHERE e.event = 'IGNORED' LIMIT 20;
@@ -453,8 +453,8 @@ python scripts/generate_corpus.py
 ## 11. Full sequence, from a clean clone
 
 ```bash
-git clone https://github.com/pranavram2005/kivi-sarvam.git
-cd kivi-sarvam
+git clone https://github.com/pranavram2005/semantic-ai.git
+cd semantic-ai
 
 python -m venv .venv && .venv\Scripts\activate     # Windows
 pip install -r requirements.txt
@@ -477,7 +477,7 @@ python scripts/reset.py --yes
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `Could not reach the Kivi backend` in the UI | The backend is not running. Start `uvicorn backend.main:app --reload --reload-dir backend` from the repository root. |
+| `Could not reach the SemanticAI backend` in the UI | The backend is not running. Start `uvicorn backend.main:app --reload --reload-dir backend` from the repository root. |
 | The backend serves **stale code** — an edit, or a whole new endpoint, has no effect and a route 404s while it is plainly registered | `--reload` spawns a child process, and killing the reloader can leave that child holding the port. The PID shows as dead but the socket stays `LISTENING`, and on Windows a loopback connection reaches it in preference to any new server. Check `netstat -ano \| findstr :8000` for **more than one** listener and kill the leftover PID. Restarting without `--reload` avoids it entirely. |
 | A route 404s or returns `422 ... transcript_id` for a path that clearly exists | Same cause as the row above, nine times out of ten. Confirm what the running process actually has with `curl -s http://127.0.0.1:8000/openapi.json`. |
 | `Cannot reset ...: another process is using it` | The backend has the SQLite file open. Stop it with Ctrl+C, then re-run. |
@@ -485,7 +485,7 @@ python scripts/reset.py --yes
 | `The database is empty, so there is nothing to evaluate` | Run `python scripts/seed.py` first. |
 | Evaluation warns that transcripts are unprocessed | Run `python scripts/process_corpus.py`. |
 | Fonts look like plain serif/sans | Petrona, Space Grotesk and Geist Mono load from CDNs. Offline, the fallback stacks are used; layout and colour are unaffected. |
-| The UI shows `Could not reach the Kivi backend` intermittently while you edit files | You started uvicorn with a bare `--reload`, so it is restarting on frontend edits. Add `--reload-dir backend`. |
+| The UI shows `Could not reach the SemanticAI backend` intermittently while you edit files | You started uvicorn with a bare `--reload`, so it is restarting on frontend edits. Add `--reload-dir backend`. |
 | Port 5173 or 8000 already in use | `uvicorn backend.main:app --port 8001`, or change `server.port` in `frontend/vite.config.js`. |
 | `npm run dev` fails on an old Node | Node 18+ is required by Vite 6. Check with `node --version`. |
 
@@ -516,7 +516,7 @@ show the system doing something a plain search cannot:
 | *"When is Kenji's birthday?"* | Refuses. The history has a great deal about Kenji and nothing about a birthday. |
 | *"Draft a short message to Sarah about the Q4 forecast."* | The draft is short **because** of something dictated weeks earlier, and it cites the preference it obeyed. |
 
-Then use **Dictate** in the Hey Kivi composer to add a dictation and watch Kivi
+Then use **Dictate** in the Hey Semantic composer to add a dictation and watch SemanticAI
 say what it decided to remember — or that it decided to remember nothing.
 
 ### Evaluation procedure
@@ -553,7 +553,7 @@ superseded, skipped as duplicates and rejected.
 
 `engine=heuristic` on that command controls **which engine builds the
 memories**. It never affects which engine answers questions — that is always
-whatever `KIVI_LLM_PROVIDER` is set to.
+whatever `SEMANTIC_LLM_PROVIDER` is set to.
 
 It is on the default command because a bulk import and a single question have
 opposite requirements. One question through a model costs a couple of seconds
@@ -579,7 +579,7 @@ a single request for the whole corpus would appear to hang and then fail.
 Extraction is where a model earns its place in this system — measured on a
 held-out set, recall goes from 62% offline to 97% with one. If you want the
 memories built by your model rather than by rules, set `GOOGLE_API_KEY` and
-`KIVI_LLM_PROVIDER=gemini` (or your provider of choice — all four are installed
+`SEMANTIC_LLM_PROVIDER=gemini` (or your provider of choice — all four are installed
 in the image) in the deployment's variables, then import in two steps:
 
 ```bash
@@ -652,19 +652,19 @@ never overwrites what you imported.
 ```bash
 # 1. push the repository to GitHub
 # 2. railway.com -> New Project -> Deploy from GitHub repo
-# 3. Variables:  (optional) GROQ_API_KEY=...   KIVI_LLM_PROVIDER=groq
-#                do NOT set KIVI_DATABASE_URL  <- see below
+# 3. Variables:  (optional) GROQ_API_KEY=...   SEMANTIC_LLM_PROVIDER=groq
+#                do NOT set SEMANTIC_DATABASE_URL  <- see below
 # 4. Volumes:    add one, mount path /data      <- required, see below
 # 5. Networking: Generate Domain
 ```
 
-> **Do not set `KIVI_DATABASE_URL` on the host.** The image already sets
-> `sqlite:////data/kivi.db` — four slashes, an absolute path on the volume.
+> **Do not set `SEMANTIC_DATABASE_URL` on the host.** The image already sets
+> `sqlite:////data/semanticai.db` — four slashes, an absolute path on the volume.
 > The three-slash form in `.env.example` is the correct *local* value and means
 > a path relative to the repository, so setting it here puts the database
 > inside the container instead of on the volume: it is discarded on every
 > restart, and the container reseeds each time. The entrypoint prints a
-> `[kivi] WARNING: database resolves to ...` line if this happens — if you see
+> `[semanticai] WARNING: database resolves to ...` line if this happens — if you see
 > it in the deploy logs, delete the variable and redeploy.
 
 `railway.toml` pins the Dockerfile builder and a `/api/health` healthcheck. The
@@ -686,14 +686,14 @@ once is working as designed, not broken.
 `/data` every restart discards whatever was imported, which is the one failure a
 hosted review cannot survive.
 
-The container defaults to `KIVI_LLM_PROVIDER=heuristic`: no key needed, and the
+The container defaults to `SEMANTIC_LLM_PROVIDER=heuristic`: no key needed, and the
 evaluation finishes in seconds instead of minutes of rate-limited waiting.
 
 **To use a real model on the hosted instance**, set two variables:
 
 ```
 GOOGLE_API_KEY=...
-KIVI_LLM_PROVIDER=gemini
+SEMANTIC_LLM_PROVIDER=gemini
 ```
 
 Gemini is the provider to pick if you are on a free tier — Groq's free tier
@@ -709,7 +709,7 @@ into the same seed — a boot loop that never serves a request. The log line
 says which engine did what:
 
 ```
-[kivi] extraction complete (offline engine; serving with gemini)
+[semanticai] extraction complete (offline engine; serving with gemini)
 ```
 
 Answering then uses the configured model. If you want the *memories* built by

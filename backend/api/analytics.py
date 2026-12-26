@@ -5,9 +5,9 @@ one dashboard sitting off to the side:
 
     /api/analytics/history   what you said      — volume, where, and how much of
                                                   it was worth keeping
-    /api/analytics/memory    what Kivi believes — composition, who and what it
+    /api/analytics/memory    what SemanticAI believes — composition, who and what it
                                                   knows about, how it grew
-    /api/analytics/queries   how Kivi answers   — honesty, speed and cost of the
+    /api/analytics/queries   how SemanticAI answers   — honesty, speed and cost of the
                                                   questions actually asked
 
 Every figure is computed from stored rows. Time series key on the *dictation*
@@ -126,7 +126,7 @@ def history_analytics() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Memory — what Kivi believes
+# Memory — what SemanticAI believes
 # ---------------------------------------------------------------------------
 @router.get("/memory")
 def memory_analytics() -> dict[str, Any]:
@@ -179,7 +179,7 @@ def memory_analytics() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Queries — how Kivi answers
+# Queries — how SemanticAI answers
 # ---------------------------------------------------------------------------
 def _signal_contributions(conn, user: str) -> dict[str, Any]:
     """How much each retrieval signal actually contributes, measured.

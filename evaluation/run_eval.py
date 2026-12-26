@@ -57,7 +57,7 @@ from backend.database.db import init_db  # noqa: E402
 from backend.llm.embeddings import get_embedder  # noqa: E402
 from backend.llm.engine import get_engine  # noqa: E402
 from backend.memory import store  # noqa: E402
-from backend.memory.heykivi import ask  # noqa: E402
+from backend.memory.heysemantic import ask  # noqa: E402
 
 CASES_PATH = REPO_ROOT / "evaluation" / "cases.jsonl"
 RESULTS_DIR = REPO_ROOT / "evaluation" / "results"
@@ -244,7 +244,7 @@ def evaluate_state_case(case: dict[str, Any], user_id: str) -> CaseResult:
 def evaluate_query_case(
     case: dict[str, Any], user_id: str, id_to_external: dict[int, str]
 ) -> CaseResult:
-    """Cases that ask Hey Kivi a question and check the answer."""
+    """Cases that ask Hey Semantic a question and check the answer."""
     question = case["question"]
     result = CaseResult(
         case_id=case["id"],
@@ -292,11 +292,11 @@ def evaluate_query_case(
     if case.get("expect_abstain") is True:
         if not answer.abstained:
             result.failures.append(
-                "expected Kivi to abstain, but it answered: " + answer.answer[:160]
+                "expected SemanticAI to abstain, but it answered: " + answer.answer[:160]
             )
     elif case.get("expect_abstain") is False:
         if answer.abstained:
-            result.failures.append("expected an answer, but Kivi abstained")
+            result.failures.append("expected an answer, but SemanticAI abstained")
 
     # --- conflict ---------------------------------------------------------
     if case.get("expect_conflict") is True and not answer.conflict:
@@ -532,12 +532,12 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         row(
             "Correct abstention",
             "correct_abstention_rate",
-            "Questions with no supporting memory that Kivi refused to answer.",
+            "Questions with no supporting memory that SemanticAI refused to answer.",
         ),
         row(
             "False abstention",
             "false_abstention_rate",
-            "Answerable questions Kivi wrongly refused. Lower is better.",
+            "Answerable questions SemanticAI wrongly refused. Lower is better.",
         ),
         row(
             "Supported answer rate",
@@ -696,7 +696,7 @@ def db_growth(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run the Kivi evaluation suite.")
+    parser = argparse.ArgumentParser(description="Run the SemanticAI evaluation suite.")
     parser.add_argument("--cases", type=Path, default=CASES_PATH)
     parser.add_argument("--category", default=None, help="Run only one category.")
     parser.add_argument("--verbose", action="store_true", help="Print every case, not just failures.")
@@ -725,7 +725,7 @@ def main() -> int:
         raise SystemExit("No cases matched.")
 
     print("=" * 74)
-    print("Kivi Semantic Memory - evaluation")
+    print("SemanticAI Semantic Memory - evaluation")
     print("=" * 74)
     print(f"  engine     : {engine.name} ({engine.model})")
     print(f"  embeddings : {embedder.name} ({embedder.model}, {embedder.dim}d)")

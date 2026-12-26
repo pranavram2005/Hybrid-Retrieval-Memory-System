@@ -109,7 +109,7 @@ function SignalTable() {
   if (!data.queries) {
     return (
       <div className="sig sig--empty">
-        No questions asked yet — ask something on Hey Kivi and this fills in.
+        No questions asked yet — ask something on Hey Semantic and this fills in.
       </div>
     );
   }
@@ -151,7 +151,7 @@ function SignalTable() {
  * A short index, so a reader can go straight to the part they came for.
  *
  * Buttons rather than anchors on purpose: this app routes on the URL hash
- * (`#/kivi`, `#/how`), so an `href="#algorithms"` would not scroll anywhere -
+ * (`#/semanticai`, `#/how`), so an `href="#algorithms"` would not scroll anywhere -
  * it would fire a hashchange and navigate to a screen that does not exist.
  */
 const SECTIONS = [
@@ -493,7 +493,7 @@ export default function HowItWorks({ status }) {
       <section className="how" id="reconcile">
         <h2 className="how__h">3 · New, a repeat, or a correction?</h2>
         <p className="how__p">
-          Kivi first looks up what it already believes about the same subject and attribute
+          SemanticAI first looks up what it already believes about the same subject and attribute
           &mdash; <em>the Atlas review&rsquo;s time</em> &mdash; then decides which of four things
           is happening.
         </p>
@@ -542,7 +542,7 @@ export default function HowItWorks({ status }) {
         <h2 className="how__h">4 · A question becomes an answer</h2>
         <p className="how__p">
           Retrieval narrows five hundred dictations to a handful. The step that matters most is
-          the last: if nothing retrieved actually mentions what was asked about, Kivi refuses
+          the last: if nothing retrieved actually mentions what was asked about, SemanticAI refuses
           rather than answering from the closest thing it found.
         </p>
 
@@ -586,7 +586,7 @@ export default function HowItWorks({ status }) {
         >
           <Box x={20} y={68} w={140} h={52} title="transcripts" sub="what you said" tone="store" />
           <Arrow x1={164} y1={94} x2={210} y2={94} label="produced" />
-          <Box x={214} y={68} w={140} h={52} title="memories" sub="what Kivi knows" tone="store" />
+          <Box x={214} y={68} w={140} h={52} title="memories" sub="what SemanticAI knows" tone="store" />
           <Arrow x1={358} y1={94} x2={404} y2={94} label="cited by" />
           <Box x={408} y={68} w={140} h={52} title="query_logs" sub="what it answered" tone="store" />
 
@@ -716,11 +716,11 @@ export default function HowItWorks({ status }) {
         <p className="how__p">
           Word-matching always returns <em>something</em>. Ask for a bank account number and it
           hands back whichever dictation shares the most ordinary words. So before any answer is
-          written, Kivi asks separately: does the topic appear in what was retrieved?
+          written, SemanticAI asks separately: does the topic appear in what was retrieved?
         </p>
 
         <Figure
-          caption="This is why Kivi refusing does not depend on a model behaving well. The check is ordinary code, and it runs whichever engine is configured."
+          caption="This is why SemanticAI refusing does not depend on a model behaving well. The check is ordinary code, and it runs whichever engine is configured."
           viewBox="0 0 760 130"
           height={130}
         >
@@ -767,7 +767,7 @@ export default function HowItWorks({ status }) {
         </Figure>
 
         <p className="how__p">
-          The split is the point. If a model decided whether an answer was supported, &ldquo;Kivi
+          The split is the point. If a model decided whether an answer was supported, &ldquo;SemanticAI
           does not invent answers&rdquo; would be a claim about that model on that day. The check
           is ordinary code, so it holds whichever engine is configured.
         </p>
@@ -821,13 +821,13 @@ export default function HowItWorks({ status }) {
       <section className="how" id="vectordb">
         <h2 className="how__h">7 &middot; Would a vector database help?</h2>
         <p className="how__p">
-          The first question anyone asks, so here is the measurement rather than an opinion. Kivi
+          The first question anyone asks, so here is the measurement rather than an opinion. SemanticAI
           is already retrieval-augmented generation. What FAISS would replace is the
           <em>index</em> &mdash; how the nearest vectors are found, not how well they answer.
         </p>
 
         <p className="how__p">
-          Kivi scans every vector on every question. No index, no shortlist, no
+          SemanticAI scans every vector on every question. No index, no shortlist, no
           approximation. Here is what that costs on this installation:
         </p>
 
@@ -840,7 +840,7 @@ export default function HowItWorks({ status }) {
             SEARCHING 402 MEMORIES &times; 512 DIMENSIONS
           </text>
 
-          <Box x={8} y={26} w={210} h={40} title="What Kivi does now" sub="exact scan, plain Python" />
+          <Box x={8} y={26} w={210} h={40} title="What SemanticAI does now" sub="exact scan, plain Python" />
           <rect x={228} y={36} width={430} height={20} rx={3} className="dg__fill-warn" />
           <text x={668} y={51} className="dg__l dg__l--left">123 ms</text>
 

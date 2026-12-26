@@ -43,7 +43,7 @@ export function ErrorBanner({ error, onRetry }) {
 }
 
 /**
- * Splits the opening word out of a string title so it can wear Kivi's marker
+ * Splits the opening word out of a string title so it can wear SemanticAI's marker
  * swipe. Only a plain string is split — a title passed as JSX is already making
  * its own typographic decisions, and second-guessing it would fight the caller.
  */

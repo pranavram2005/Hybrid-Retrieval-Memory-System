@@ -300,7 +300,7 @@ def _asr_differences(raw: str, formatted: str) -> list[dict[str, str]]:
     """Where the recogniser and the formatted text disagree, word by word.
 
     The corpus keeps both passes, and the difference between them is the most
-    concrete illustration of what Kivi is for: a recogniser writes *rahool*,
+    concrete illustration of what SemanticAI is for: a recogniser writes *rahool*,
     formatting writes *Rahul*, and everything downstream - the entity bonus, the
     name filter, the answer - depends on the second one.
     """
@@ -325,7 +325,7 @@ def _asr_differences(raw: str, formatted: str) -> list[dict[str, str]]:
 
 @router.get("/{transcript_id}", response_model=TranscriptDetail)
 def get_transcript(transcript_id: int) -> TranscriptDetail:
-    """One dictation with everything Kivi learned from it."""
+    """One dictation with everything SemanticAI learned from it."""
     record = store.get_transcript(transcript_id)
     if record is None:
         raise HTTPException(status_code=404, detail=f"No transcript #{transcript_id}.")
@@ -377,7 +377,7 @@ def _day_label(key: str, newest: date | None) -> str:
 
 @router.delete("/{transcript_id}")
 def delete_transcript(transcript_id: int, reason: str | None = None) -> dict:
-    """Delete a dictation and forget what it taught Kivi.
+    """Delete a dictation and forget what it taught SemanticAI.
 
     Deleting is reversible and leaves an audit trail. The transcript row and
     its memories are kept - the dictation is hidden from History and from

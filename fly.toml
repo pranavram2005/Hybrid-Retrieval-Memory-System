@@ -7,7 +7,7 @@
 #
 # First deploy, in order:
 #
-#   fly volumes create kivi_data --size 1 --region iad --app semantic-search-ai
+#   fly volumes create semanticai_data --size 1 --region iad --app semantic-search-ai
 #   fly deploy
 #   fly scale count 1     # confirm; never above 1 while the database is SQLite
 #
@@ -21,14 +21,14 @@ primary_region = 'iad'
   # Dockerfile builds both and serves the UI from the API's own origin.
   dockerfile = 'Dockerfile'
 
-# SQLite is a file. The image points KIVI_DATABASE_URL at sqlite:////data/kivi.db,
+# SQLite is a file. The image points SEMANTIC_DATABASE_URL at sqlite:////data/semanticai.db,
 # so without this mount /data is the container's own filesystem and every
 # restart - a redeploy, an OOM kill, Fly moving the machine - discards the
-# imported corpus. docker-entrypoint.sh prints "[kivi] WARNING" when it detects
+# imported corpus. docker-entrypoint.sh prints "[semanticai] WARNING" when it detects
 # this, so `fly logs` will say so out loud. The source must match the name
 # passed to `fly volumes create`.
 [mounts]
-  source = 'kivi_data'
+  source = 'semanticai_data'
   destination = '/data'
 
 [http_service]

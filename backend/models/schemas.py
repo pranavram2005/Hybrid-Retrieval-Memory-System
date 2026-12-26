@@ -24,7 +24,7 @@ class TranscriptIn(BaseModel):
 
     id: str | None = Field(default=None, description="Your id for this record; kept for traceability.")
     raw_asr: str = Field(default="", description="Unpolished speech recogniser output.")
-    formatted_text: str = Field(default="", description="What Kivi typed.")
+    formatted_text: str = Field(default="", description="What SemanticAI typed.")
     formatted_output: str | None = Field(default=None, description="Alias for formatted_text.")
     timestamp: str = Field(default="", description="ISO-8601 time of the dictation.")
     application: str | None = None
@@ -98,7 +98,7 @@ class MemoryDetail(MemoryOut):
 
 
 class MemoryPatch(BaseModel):
-    """User corrections from the What Kivi Knows screen."""
+    """User corrections from the What SemanticAI Knows screen."""
 
     content: str | None = None
     type: MemoryType | None = None
@@ -157,7 +157,7 @@ class ProcessResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Hey Kivi
+# Hey Semantic
 # ---------------------------------------------------------------------------
 class QueryRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)

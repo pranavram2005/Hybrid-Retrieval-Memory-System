@@ -107,7 +107,7 @@ class AnswerResult:
 # Interface
 # ---------------------------------------------------------------------------
 class ReasoningEngine(ABC):
-    """The three decisions Kivi's memory system needs a mind for."""
+    """The three decisions SemanticAI's memory system needs a mind for."""
 
     name: str = "base"
     model: str = "unknown"
@@ -128,7 +128,7 @@ class ReasoningEngine(ABC):
     def answer(
         self, *, question: str, memories: list[dict[str, Any]], plan: Any, now: str | None = None
     ) -> AnswerResult:
-        """Answer a Hey Kivi question from retrieved memory, or abstain."""
+        """Answer a Hey Semantic question from retrieved memory, or abstain."""
 
     def describe(self) -> dict[str, str]:
         return {"engine": self.name, "model": self.model}

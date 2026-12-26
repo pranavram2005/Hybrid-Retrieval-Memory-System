@@ -1,12 +1,12 @@
 """Understanding the question before searching for an answer.
 
 Retrieval quality depends far more on reading the question correctly than on
-the similarity metric. This module turns a Hey Kivi question into:
+the similarity metric. This module turns a Hey Semantic question into:
 
   * an intent   - what shape of answer is being asked for
   * entities    - the people and projects named
   * residuals   - the topic words that must be supported by memory, which is
-                  what lets Kivi tell "I have nothing about Rahul's birthday"
+                  what lets SemanticAI tell "I have nothing about Rahul's birthday"
                   apart from "I have plenty about Rahul"
   * expansions  - extra retrieval terms implied by the intent, so "what should
                   I prepare" also searches for commitments and deadlines
@@ -27,7 +27,7 @@ from backend.memory.text import (
     normalise,
 )
 
-# Intents Kivi recognises. Each one changes which memory types get boosted and
+# Intents SemanticAI recognises. Each one changes which memory types get boosted and
 # which words are treated as "asking words" rather than "topic words".
 INTENT_WHEN = "when"
 INTENT_WHO = "who"
@@ -96,8 +96,8 @@ _INTENT_CUES: dict[str, tuple[str, ...]] = {
 # treated as evidence requirements, or every question would abstain.
 #
 # The distinction this list draws is the one that makes abstention work:
-# "what was I *discussing* with Sarah" is a question shape, so Kivi answers from
-# whatever it holds about Sarah; "when is Rahul's *birthday*" names a topic Kivi
+# "what was I *discussing* with Sarah" is a question shape, so SemanticAI answers from
+# whatever it holds about Sarah; "when is Rahul's *birthday*" names a topic SemanticAI
 # has no memory of, so it says so. Verbs of conversation and work belong here;
 # nouns that name a subject do not.
 _ASKING_WORDS = frozenset(
@@ -170,7 +170,7 @@ INTENT_ATTRIBUTE_BOOSTS: dict[str, dict[str, float]] = {
 
 @dataclass
 class QueryPlan:
-    """The parsed form of a Hey Kivi question."""
+    """The parsed form of a Hey Semantic question."""
 
     question: str
     intent: str = INTENT_GENERAL
@@ -180,8 +180,8 @@ class QueryPlan:
     # Two different jobs, deliberately kept apart.
     #
     # `residual_tokens` decides ABSTENTION: topic words that must appear
-    # somewhere in memory, or Kivi has nothing to say. Role verbs are excluded,
-    # because Kivi may hold the fact in different words ("manages" vs "manager")
+    # somewhere in memory, or SemanticAI has nothing to say. Role verbs are excluded,
+    # because SemanticAI may hold the fact in different words ("manages" vs "manager")
     # and refusing to answer over vocabulary would be wrong.
     #
     # `discriminative_tokens` decides RANKING: the words that separate the right
@@ -248,9 +248,9 @@ def detect_intent(question: str) -> str:
 def extract_entities(question: str, known_entities: Iterable[str] = ()) -> list[str]:
     """Names mentioned in the question.
 
-    Two passes: anything Kivi already knows about (matched case-insensitively
+    Two passes: anything SemanticAI already knows about (matched case-insensitively
     on the whole phrase, so "Project Atlas" survives), then capitalised words
-    that survived normalisation as a fallback for names Kivi has not met.
+    that survived normalisation as a fallback for names SemanticAI has not met.
     """
     lowered = _bare(question)
     found: list[str] = []
@@ -292,7 +292,7 @@ def plan_query(question: str, known_entities: Iterable[str] = ()) -> QueryPlan:
 
     # Residual tokens are the ones that carry a topic requirement: not the
     # entity, not the question word, not the intent's own vocabulary. If none of
-    # these can be supported by memory, Kivi has nothing to say.
+    # these can be supported by memory, SemanticAI has nothing to say.
     ignorable = (
         entity_tokens
         | _ASKING_WORDS

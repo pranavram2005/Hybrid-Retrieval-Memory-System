@@ -1,4 +1,4 @@
-"""Hey Kivi (Screen 2) and the query log the Inspector (Screen 4) reads."""
+"""Hey Semantic (Screen 2) and the query log the Inspector (Screen 4) reads."""
 
 from __future__ import annotations
 
@@ -8,11 +8,11 @@ from fastapi import APIRouter, HTTPException, Query
 
 from backend.config import get_settings
 from backend.memory import store
-from backend.memory.heykivi import ask
+from backend.memory.heysemantic import ask
 from backend.memory.text import normalise
 from backend.models.schemas import QueryRequest, QueryResponse
 
-router = APIRouter(prefix="/api/hey-kivi", tags=["hey-kivi"])
+router = APIRouter(prefix="/api/hey-semantic", tags=["hey-semantic"])
 
 
 @router.post("/query", response_model=QueryResponse)
@@ -25,7 +25,7 @@ def query(payload: QueryRequest) -> QueryResponse:
 
 @router.get("/history")
 def history(limit: int = Query(default=50, ge=1, le=500)) -> list[dict[str, Any]]:
-    """Past Hey Kivi turns, newest first.
+    """Past Hey Semantic turns, newest first.
 
     Shaped like a live answer so the same conversation view can render a
     restored turn without a second code path: the log already holds latency,
@@ -124,7 +124,7 @@ def follow_ups(query_id: int = Query(...), limit: int = Query(default=3, ge=1, l
     projects in them, and offers a question for each - built from a *different*
     memory about that subject, so the suggestion leads somewhere new rather than
     re-asking what was just answered. A suggestion is only offered when a memory
-    exists that would answer it; nothing here proposes a question Kivi would
+    exists that would answer it; nothing here proposes a question SemanticAI would
     have to refuse.
     """
     settings = get_settings()
@@ -220,7 +220,7 @@ def _noun_for(memory: dict[str, Any]) -> str:
 def suggestions() -> list[str]:
     """Starter questions grounded in this user's actual memory.
 
-    Generated from the entities Kivi has really learned, so the suggestions on
+    Generated from the entities SemanticAI has really learned, so the suggestions on
     an imported reviewer corpus are about that corpus - not a hardcoded demo.
     """
     settings = get_settings()

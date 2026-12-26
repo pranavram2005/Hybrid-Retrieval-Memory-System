@@ -142,7 +142,7 @@ class OpenAIProvider(LLMProvider):
     def _response_format(self, schema: dict[str, Any]) -> dict[str, Any]:
         return {
             "type": "json_schema",
-            "json_schema": {"name": "kivi_response", "strict": True, "schema": schema},
+            "json_schema": {"name": "semanticai_response", "strict": True, "schema": schema},
         }
 
     def complete_json(
@@ -261,7 +261,7 @@ class GroqProvider(LLMProvider):
         formats = [
             {
                 "type": "json_schema",
-                "json_schema": {"name": "kivi_response", "strict": True, "schema": schema},
+                "json_schema": {"name": "semanticai_response", "strict": True, "schema": schema},
             },
             {"type": "json_object"},
         ]
@@ -449,14 +449,14 @@ def build_provider(provider: str | None = None, model: str | None = None) -> LLM
 
     factory = _PROVIDERS.get(provider)
     if factory is None:
-        print(f"[kivi] unknown LLM provider '{provider}'; using the offline heuristic engine.")
+        print(f"[semanticai] unknown LLM provider '{provider}'; using the offline heuristic engine.")
         return None
 
     try:
         return factory(model=model or None)
     except Exception as exc:
         print(
-            f"[kivi] LLM provider '{provider}' unavailable ({type(exc).__name__}: {exc}); "
+            f"[semanticai] LLM provider '{provider}' unavailable ({type(exc).__name__}: {exc}); "
             f"using the offline heuristic engine instead."
         )
         return None

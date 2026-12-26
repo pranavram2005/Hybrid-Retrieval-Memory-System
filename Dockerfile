@@ -1,4 +1,4 @@
-# Kivi Semantic Memory — one container, one port.
+# SemanticAI Semantic Memory — one container, one port.
 #
 # The frontend is built in a throwaway stage and copied in as static files, so
 # the runtime image has no Node in it and the API serves the UI from its own
@@ -45,12 +45,12 @@ COPY --from=frontend /app/frontend/dist ./frontend/dist
 
 # The database lives on a mounted volume, not in the image. Without this a
 # container restart would silently discard everything a reviewer imported.
-ENV KIVI_DATABASE_URL=sqlite:////data/kivi.db
+ENV SEMANTIC_DATABASE_URL=sqlite:////data/semanticai.db
 
 # The offline engine is the default on purpose: no key required, and the
 # evaluation finishes in seconds rather than minutes of rate-limited waiting.
-ENV KIVI_LLM_PROVIDER=heuristic \
-    KIVI_EMBEDDING_PROVIDER=hashing
+ENV SEMANTIC_LLM_PROVIDER=heuristic \
+    SEMANTIC_EMBEDDING_PROVIDER=hashing
 
 EXPOSE 8000
 

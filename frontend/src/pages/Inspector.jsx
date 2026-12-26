@@ -101,14 +101,14 @@ export default function Inspector({ status }) {
 
       <StatsStrip
         always
-        title="How Kivi has answered, across every question asked here"
+        title="How SemanticAI has answered, across every question asked here"
         load={api.queryAnalytics}
         render={(d) => {
           const s = d.summary;
           if (!s.total) {
             return (
               <p className="small muted">
-                No questions asked yet — ask something on the Hey Kivi screen and the
+                No questions asked yet — ask something on the Hey Semantic screen and the
                 behaviour of every turn shows up here.
               </p>
             );
@@ -203,13 +203,13 @@ export default function Inspector({ status }) {
               label="Correct abstention"
               value={formatPercent(metrics.correct_abstention_rate, 1)}
               ratio={metrics.correct_abstention_rate}
-              note="Questions with no supporting memory that Kivi refused to answer."
+              note="Questions with no supporting memory that SemanticAI refused to answer."
             />
             <Metric
               label="False abstention"
               value={formatPercent(metrics.false_abstention_rate, 1)}
               ratio={1 - (metrics.false_abstention_rate ?? 0)}
-              note="Answerable questions Kivi wrongly refused."
+              note="Answerable questions SemanticAI wrongly refused."
             />
             <Metric
               label="Retrieval recall@k"
@@ -344,12 +344,12 @@ export default function Inspector({ status }) {
           Query log
         </h2>
         <p className="page__lede" style={{ marginBottom: 16 }}>
-          Every Hey Kivi turn from this installation. Open one to walk the provenance chain:
+          Every Hey Semantic turn from this installation. Open one to walk the provenance chain:
           answer → memories used → source transcripts → the words you actually said.
         </p>
 
         {!queries.length ? (
-          <Empty title="No questions asked yet">Ask something on the Hey Kivi screen.</Empty>
+          <Empty title="No questions asked yet">Ask something on the Hey Semantic screen.</Empty>
         ) : (
           <div className="stack">
             {visibleQueries.map((q) => (
@@ -553,7 +553,7 @@ function Trace({ detail }) {
             </div>
           ))
         ) : (
-          <span className="muted">none — Kivi abstained</span>
+          <span className="muted">none — SemanticAI abstained</span>
         )}
       </div>
       <div className="trace__step">

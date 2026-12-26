@@ -1,6 +1,6 @@
 """A running commentary on what the pipeline is actually doing.
 
-The Hey Kivi screen used to show a progress list driven by a timer: three
+The Hey Semantic screen used to show a progress list driven by a timer: three
 hardcoded thresholds, calibrated from measured medians, stepping forward on a
 clock. It was honest about being an estimate, but it was still a re-enactment -
 the client was animating what it believed the server was doing rather than

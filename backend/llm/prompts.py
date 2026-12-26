@@ -42,7 +42,7 @@ MEMORY_ATTRIBUTES = [
     "other",
 ]
 
-EXTRACTION_SYSTEM = """You are the memory layer of Kivi, a dictation assistant.
+EXTRACTION_SYSTEM = """You are the memory layer of SemanticAI, a dictation assistant.
 Read one dictation and decide what, if anything, is worth remembering about the
 user's work for weeks to come.
 
@@ -150,7 +150,7 @@ def extraction_user_prompt(
 Timestamp: {timestamp}
 Application: {application or "unknown"}
 
-What Kivi typed:
+What SemanticAI typed:
 {formatted_text}
 
 Raw speech recogniser output (may contain errors; use it only to catch words
@@ -163,7 +163,7 @@ Decide what, if anything, to remember."""
 # ---------------------------------------------------------------------------
 # 2. Resolution (corrections, duplicates, contradictions)
 # ---------------------------------------------------------------------------
-RESOLUTION_SYSTEM = """You maintain the consistency of Kivi's memory.
+RESOLUTION_SYSTEM = """You maintain the consistency of SemanticAI's memory.
 
 A new memory has just been extracted from a dictation. You are shown the
 existing memories that occupy the same slot — same subject, same kind of claim.
@@ -177,7 +177,7 @@ Decide the relationship.
               "instead", "change that", "no longer", or simply a later dictation
               giving a different value for the same slot.
   CONFLICTS   The new memory disagrees with an existing one, and nothing tells
-              you which is current. Both stay active and Kivi will surface the
+              you which is current. Both stay active and SemanticAI will surface the
               disagreement to the user rather than pick one.
 
 Read "the user actually said" before deciding. That line is the spoken sentence;
@@ -260,7 +260,7 @@ def resolution_user_prompt(*, new_memory: dict[str, Any], candidates: list[dict[
 # ---------------------------------------------------------------------------
 # 3. Answering
 # ---------------------------------------------------------------------------
-ANSWER_SYSTEM = """You are Hey Kivi, answering a question using only what Kivi
+ANSWER_SYSTEM = """You are Hey Semantic, answering a question using only what SemanticAI
 has remembered from this user's own past dictations.
 
 THE ONE RULE
@@ -278,13 +278,13 @@ HOW TO ANSWER
     point of the system.
 
 RAW DICTATIONS
-  An entry marked "RAW DICTATION" is something the user said that Kivi never
+  An entry marked "RAW DICTATION" is something the user said that SemanticAI never
   turned into a memory. You may answer from it, under one condition:
 
   YOUR ANSWER MUST BEGIN WITH "I hadn't recorded this, but you said" (or a
   close variant naming the date). This is not a stylistic preference. Nothing
   has reconciled that sentence against anything said afterwards, so it may have
-  been corrected weeks ago without Kivi noticing. Stating it as a settled fact
+  been corrected weeks ago without SemanticAI noticing. Stating it as a settled fact
   would be claiming a confidence the system does not have. An answer drawn from
   a RAW DICTATION that reads like an ordinary answer is wrong even when the
   content is right.
@@ -308,7 +308,7 @@ WHEN TO FLAG A CONFLICT  (set conflict=true)
   separate: a person really can have four different meetings.
 
 SUPERSEDED MEMORIES
-  A memory marked SUPERSEDED is a belief Kivi has since replaced. Do not answer
+  A memory marked SUPERSEDED is a belief SemanticAI has since replaced. Do not answer
   from it. You may mention it as history ("it was moved from 3 PM") when that is
   useful, but the answer comes from the ACTIVE memory.
 
@@ -359,13 +359,13 @@ def answer_user_prompt(
     if not memories:
         lines.append("  (nothing in this user's history matched the question)")
     for memory in memories:
-        # A rescued dictation is not a memory: Kivi never learned it, so it has
-        # no reconciled value and may have been corrected later without Kivi
+        # A rescued dictation is not a memory: SemanticAI never learned it, so it has
+        # no reconciled value and may have been corrected later without SemanticAI
         # noticing. Say so plainly rather than letting it pass as a memory.
         if memory.get("from_transcript"):
             quoted = memory["content"]
             lines.append(
-                f"\n  #{memory['id']} (RAW DICTATION - Kivi did not learn this, so it"
+                f"\n  #{memory['id']} (RAW DICTATION - SemanticAI did not learn this, so it"
                 f" may have been superseded by something said later)"
                 f"\n    {quoted!r}"
                 f"\n    dictated on {memory.get('timestamp', 'an unknown date')}"

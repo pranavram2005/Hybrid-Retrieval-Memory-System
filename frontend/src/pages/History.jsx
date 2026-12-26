@@ -2,8 +2,8 @@
  * Screen 1 — History.
  *
  * The user's dictations, grouped by day. Opening one shows the raw speech
- * recogniser output next to what Kivi typed, and — the part that matters — what
- * Kivi decided to remember from it, or why it decided to remember nothing.
+ * recogniser output next to what SemanticAI typed, and — the part that matters — what
+ * SemanticAI decided to remember from it, or why it decided to remember nothing.
  *
  * This is the top of the provenance chain: everything on the other screens can
  * be traced back to a line on this one.
@@ -206,7 +206,7 @@ export default function History({ onRefresh }) {
 
       <div className="hero">
         <p className="hero__line">
-          everything you said. <span>and the little Kivi kept.</span>
+          everything you said. <span>and the little SemanticAI kept.</span>
         </p>
 
         {example ? (
@@ -224,14 +224,14 @@ export default function History({ onRefresh }) {
             </svg>
 
             <div style={{ minWidth: 0 }}>
-              <div className="hero__label">kivi kept</div>
+              <div className="hero__label">semanticai kept</div>
               <div className="hero__kept">{example.kept}</div>
             </div>
           </div>
         ) : (
           <div className="hero__pair">
             <div className="small muted">
-              Nothing dictated yet — say something below and Kivi will decide whether it is
+              Nothing dictated yet — say something below and SemanticAI will decide whether it is
               worth remembering.
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function History({ onRefresh }) {
         </span>
         <input
           className="addrow__input"
-          placeholder="tell kivi something"
+          placeholder="tell semanticai something"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
         />
@@ -278,7 +278,7 @@ export default function History({ onRefresh }) {
 
       <StatsStrip
         defaultOpen
-        title="What you said, and how much of it Kivi kept"
+        title="What you said, and how much of it SemanticAI kept"
         load={api.historyAnalytics}
         render={(d) => (
           <>
@@ -356,14 +356,14 @@ export default function History({ onRefresh }) {
             ) : stage.step === "extracting" ? (
               <>
                 <div className="small">
-                  Stored. Kivi is reading it…{" "}
+                  Stored. SemanticAI is reading it…{" "}
                   <span className="mono muted">
                     {((Date.now() - stage.startedAt) / 1000).toFixed(1)}s
                   </span>
                 </div>
                 <div className="small muted">
                   Deciding what is worth remembering, then checking each candidate
-                  against what Kivi already knows. One model call per step, so this
+                  against what SemanticAI already knows. One model call per step, so this
                   takes a few seconds against a hosted model and is instant offline.
                 </div>
               </>
@@ -503,7 +503,7 @@ export default function History({ onRefresh }) {
 
                           <div>
                             <div className="page__eyebrow" style={{ marginBottom: 7 }}>
-                              What Kivi learned
+                              What SemanticAI learned
                             </div>
                             {detail.extraction ? (
                               <p className="small muted" style={{ marginBottom: 9 }}>
@@ -557,7 +557,7 @@ export default function History({ onRefresh }) {
                           >
                             <span className="small muted">
                               Deleting hides this dictation and forgets what it taught
-                              Kivi. It can be undone.
+                              SemanticAI. It can be undone.
                             </span>
                             <button
                               className="btn btn--quiet btn--small btn--danger"

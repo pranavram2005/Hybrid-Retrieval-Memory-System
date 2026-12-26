@@ -5,7 +5,7 @@
     python scripts/process_corpus.py --limit 50
 
 Transcripts are processed oldest first, because a correction can only supersede
-something Kivi already learned.
+something SemanticAI already learned.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Persistence for transcripts, memories, provenance and query logs.
 
-Every write that changes what Kivi believes also writes a `memory_events` row.
+Every write that changes what SemanticAI believes also writes a `memory_events` row.
 That table is the answer to "why does this memory look like this?", and it is
 what makes the Inspector screen honest rather than decorative.
 """
@@ -272,7 +272,7 @@ def load_retrievable(
     """Every memory a query may draw on, with its vector attached.
 
     ACTIVE and SUPERSEDED are both loaded: superseded memories never answer a
-    question, but they let Kivi say "it was moved from 3 PM" and they make the
+    question, but they let SemanticAI say "it was moved from 3 PM" and they make the
     correction visible in the Inspector.
     """
     rows = _conn(conn).execute(
@@ -455,7 +455,7 @@ def memory_type_counts(user_id: str, conn: sqlite3.Connection | None = None) -> 
 
 
 def known_entities(user_id: str, conn: sqlite3.Connection | None = None) -> list[str]:
-    """Every person and project Kivi has heard of, for query understanding."""
+    """Every person and project SemanticAI has heard of, for query understanding."""
     rows = _conn(conn).execute(
         "SELECT subject, entities FROM memories WHERE user_id = ? AND status IN (?, ?)",
         (user_id, ACTIVE, SUPERSEDED),
@@ -502,7 +502,7 @@ def contradictions_among(
     """Which of these memories are recorded as contradicting each other.
 
     Reconciliation already worked this out when the memories were written. It
-    was not reaching the answer, so Kivi would list two flagged-contradictory
+    was not reaching the answer, so SemanticAI would list two flagged-contradictory
     meeting times as if they were two separate appointments.
     """
     if len(ids) < 2:
@@ -743,7 +743,7 @@ def memories_about(
     """Current memories whose subject or entity list names `subject`.
 
     Ordered by confidence, so a caller looking for one representative memory
-    about a person gets the one Kivi is surest of. Entities are stored as JSON,
+    about a person gets the one SemanticAI is surest of. Entities are stored as JSON,
     so the LIKE is a pre-filter and the exact check happens in Python - a
     substring match on JSON would let "Priya" match "Priyanka".
     """
@@ -876,7 +876,7 @@ def delete_transcript(
     reason: str | None = None,
     conn: sqlite3.Connection | None = None,
 ) -> list[int]:
-    """Hide a dictation and forget what it taught Kivi.
+    """Hide a dictation and forget what it taught SemanticAI.
 
     Returns the ids of the memories that were forgotten with it.
 

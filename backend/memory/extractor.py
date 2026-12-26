@@ -12,7 +12,7 @@ The pipeline for one transcript:
 
 Nothing is deleted along the way. A rejected memory is stored with status
 REJECTED and a superseded one keeps its row and gains a pointer to its
-replacement, so the Inspector can show what Kivi chose *not* to believe and why.
+replacement, so the Inspector can show what SemanticAI chose *not* to believe and why.
 """
 
 from __future__ import annotations
@@ -245,7 +245,7 @@ def process_transcript(
             "stored",
             "Write it down, and keep the audit",
             "Every decision above is recorded as an event against the memory it "
-            "concerns, so what Kivi believes can always be explained by what it was "
+            "concerns, so what SemanticAI believes can always be explained by what it was "
             "told.",
             facts=[
                 ("learned", result.created or None),
@@ -313,7 +313,7 @@ def _store_one(
 
     # ---- confidence gate -------------------------------------------------
     # A low-confidence extraction is still written down, as REJECTED, so that a
-    # reviewer can see what Kivi decided not to trust. It is never retrieved.
+    # reviewer can see what SemanticAI decided not to trust. It is never retrieved.
     if candidate.confidence < settings.min_memory_confidence:
         memory_id = store.insert_memory(
             user_id=user_id,
@@ -353,7 +353,7 @@ def _store_one(
                 ("threshold", f"{settings.min_memory_confidence:.2f}"),
                 ("stored as", f"REJECTED, memory #{memory_id}"),
             ],
-            note="Storing it is the point. A reviewer can see what Kivi decided not to "
+            note="Storing it is the point. A reviewer can see what SemanticAI decided not to "
             "trust, which a system that quietly drops low-confidence extractions cannot "
             "show you.",
         )

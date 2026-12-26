@@ -1,7 +1,7 @@
 /* ===========================================================================
- * Kivi Semantic Memory — design system
+ * SemanticAI Semantic Memory — design system
  *
- * Dark throughout. Kivi's own palette from heykivi.ai, but the "daylight" half
+ * Dark throughout. SemanticAI's own palette from heykivi.ai, but the "daylight" half
  * of dusk-to-daylight is dropped: every surface in the app sits on the same
  * dark ground.
  *
@@ -13,8 +13,8 @@
  *      `inset` focus rings, which draw inside the control rather than under it.
  *
  *   2. A card is a drawn object: a fill, a 1px edge a shade lighter, and a
- *      tight corner. This is measured from the Kivi desktop app rather than
- *      chosen - Kivi outlines its cards, so we outline ours. Inside a card a
+ *      tight corner. This is measured from the SemanticAI desktop app rather than
+ *      chosen - SemanticAI outlines its cards, so we outline ours. Inside a card a
  *      slightly brighter rule divides body from footer.
  *
  *   3. One accent, used sparingly. The green appears on the current nav item,
@@ -22,11 +22,11 @@
  * ======================================================================== */
 
 /*
- * Palette sampled pixel-by-pixel from the Kivi desktop app (1.8.1-alpha.5)
+ * Palette sampled pixel-by-pixel from the SemanticAI desktop app (1.8.1-alpha.5)
  * rather than approximated by eye, so the two products look like one product.
  *
- * The notable inversion: in Kivi the RAIL IS DARKER THAN THE PAGE. Most dark
- * UIs raise the chrome above the content; Kivi sinks it, and the content reads
+ * The notable inversion: in SemanticAI the RAIL IS DARKER THAN THE PAGE. Most dark
+ * UIs raise the chrome above the content; SemanticAI sinks it, and the content reads
  * as the lit surface. Everything else here follows from that.
  */
 :root {
@@ -34,7 +34,7 @@
   --rail-bg: #0c0e0c; /* the rail: the darkest thing on screen */
   --stage: #0e100e; /* the page itself, a step lighter than the rail */
   --surface-1: #131413; /* wells and quiet blocks */
-  --surface-2: #18191a; /* cards — Kivi's card grey, faintly cool */
+  --surface-2: #18191a; /* cards — SemanticAI's card grey, faintly cool */
   --surface-3: #1e1e1e; /* raised: hovered rows, key caps, active nav */
   --surface-4: #262626; /* the highest step; used rarely */
 
@@ -42,7 +42,7 @@
   --text-0: #e9e7dd; /* primary — warm off-white, never pure white */
   --text-1: #a7a99e; /* secondary */
   --text-2: #84887d; /* tertiary, labels, metadata */
-  /* Lifted from Kivi's own dimmest grey until it clears 4.5:1 on the rail and
+  /* Lifted from SemanticAI's own dimmest grey until it clears 4.5:1 on the rail and
      4.1:1 on a card. It carries eyebrows and counts — small type that people
      actually read — and the sampled value failed AA on every surface. */
   --text-3: #7c7f77; /* quietest readable */
@@ -54,7 +54,7 @@
   --line-strong: rgba(255, 255, 255, 0.09);
 
   /* --- accent ----------------------------------------------------------- */
-  /* Moss, not lime. Kivi's green sits further from yellow than ours did. */
+  /* Moss, not lime. SemanticAI's green sits further from yellow than ours did. */
   --green: #90c46a;
   --green-deep: #2e544c;
   --green-soft: rgba(144, 196, 106, 0.13);
@@ -69,7 +69,7 @@
   --blue: #8fb8e8;
 
   /* --- shape ------------------------------------------------------------ */
-  /* Measured off the Kivi app's own cards: the corner curve settles within
+  /* Measured off the SemanticAI app's own cards: the corner curve settles within
      about six pixels. Ours were two to three times that, which read as a
      different, softer product. Tight corners, not round ones. */
   --r-sm: 5px;
@@ -79,7 +79,7 @@
   --r-pill: 999px;
 
   /* --- edges ------------------------------------------------------------ */
-  /* Kivi does draw a border on a card - sampled at #202220 against a #18191a
+  /* SemanticAI does draw a border on a card - sampled at #202220 against a #18191a
      fill - and a brighter rule inside it dividing body from footer. */
   --edge: #202220;
   --edge-inner: #2a2b2c;
@@ -91,7 +91,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* --- type ------------------------------------------------------------- */
-  /* The two typefaces the Kivi desktop app ships — its install directory
+  /* The two typefaces the SemanticAI desktop app ships — its install directory
      carries the OFL licences for exactly these. */
   --font-display: "Petrona", Georgia, "Times New Roman", serif;
   --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -153,7 +153,7 @@ select {
 
 /* Petrona is a text serif, not a display face: at heading sizes it wants a
    lighter weight and looser tracking than a display serif would, or it reads
-   heavy. Kivi sets its own headline the same way. */
+   heavy. SemanticAI sets its own headline the same way. */
 h1,
 h2,
 h3,
@@ -286,7 +286,7 @@ code {
   }
 }
 
-/* The control sits at the top-left of the content, where Kivi keeps it, so it
+/* The control sits at the top-left of the content, where SemanticAI keeps it, so it
    stays reachable once the rail it hides is gone. */
 .rail-toggle {
   position: fixed;
@@ -459,7 +459,7 @@ code {
 }
 
 /* "your memory" — a lowercase green caption sitting on a short green rule,
-   the way Kivi captions "your space". */
+   the way SemanticAI captions "your space". */
 .nav__label {
   flex: 1;
   min-width: 0;
@@ -476,9 +476,9 @@ code {
   margin-top: auto;
 }
 
-/* The engine readout: which model is answering, and how much Kivi holds. */
-/* Shaped like Kivi's profile row: a round green mark, a name, a quieter line
-   under it. Kivi names the person; we name the engine that is answering. */
+/* The engine readout: which model is answering, and how much SemanticAI holds. */
+/* Shaped like SemanticAI's profile row: a round green mark, a name, a quieter line
+   under it. SemanticAI names the person; we name the engine that is answering. */
 .engine-chip {
   display: flex;
   align-items: center;
@@ -581,7 +581,7 @@ code {
   font-weight: 300;
 }
 
-/* Kivi's signature: the opening word of a page title wears a marker swipe - a
+/* SemanticAI's signature: the opening word of a page title wears a marker swipe - a
    dark olive block with a green rule beneath, as if highlighted by hand. It is
    the one place the accent sits *behind* type rather than beside it, which is
    why only the first word ever gets it. */
@@ -971,8 +971,8 @@ code {
   text-decoration-color: rgba(255, 255, 255, 0.18);
 }
 
-/* =========================== Screen 2 — Hey Kivi ========================
-   The conversation surface itself lives in heykivi.css. Only the page layout
+/* =========================== Screen 2 — Hey Semantic ========================
+   The conversation surface itself lives in heysemantic.css. Only the page layout
    it needs stays here. */
 .page--chat {
   display: flex;
@@ -986,7 +986,7 @@ code {
    when there is little to show and stays pinned there once there is more. */
 .page--chat .chat { flex: 1 1 auto; }
 
-/* ======================= Screen 3 — What Kivi Knows ===================== */
+/* ======================= Screen 3 — What SemanticAI Knows ===================== */
 .knowledge {
   display: grid;
   gap: 22px;
@@ -1376,9 +1376,9 @@ code {
 }
 
 /* ------------------------------------------------------- history: the hero */
-/* Modelled on Kivi's dictionary screen: a single wide card that opens with a
+/* Modelled on SemanticAI's dictionary screen: a single wide card that opens with a
    serif statement of what the screen is for, then one worked example laid out
-   as a transformation - what you said on the left, what Kivi made of it on the
+   as a transformation - what you said on the left, what SemanticAI made of it on the
    right, an arrow between them. It answers "what does this screen do?" with an
    instance rather than a paragraph. */
 .hero {
@@ -1432,7 +1432,7 @@ code {
   color: var(--text-0);
 }
 
-/* The arrow is drawn rather than typed: a hand-drawn sweep is Kivi's, and a
+/* The arrow is drawn rather than typed: a hand-drawn sweep is SemanticAI's, and a
    glyph would sit on the text baseline instead of the row's optical centre. */
 .hero__arrow {
   display: block;
@@ -1467,7 +1467,7 @@ code {
 
 /* --------------------------------------------------- history: the add row */
 /* A card the whole width of the hero, holding the composer. The circular mark
-   on the left is the affordance Kivi uses for "add one of these". */
+   on the left is the affordance SemanticAI uses for "add one of these". */
 .addrow {
   display: flex;
   align-items: center;
@@ -1517,7 +1517,7 @@ code {
   outline: none;
 }
 
-/* ------------------------------------------------- hey kivi: the pipeline */
+/* ------------------------------------------------- hey semanticai: the pipeline */
 /* The route a question takes, rendered twice with one shape: listed and empty
    while the answer is pending, then the same rows carrying what the backend
    reported. It is deliberately not a progress bar - one request produces the
@@ -2370,7 +2370,7 @@ code {
 }
 
 /* --- pipeline: the live states --- */
-/* ------------------------------------------------ hey kivi: the composer */
+/* ------------------------------------------------ hey semanticai: the composer */
 /* Pinned to the bottom of the reading column so it is reachable without
    scrolling back down a long conversation.
    `sticky` rather than `fixed`: fixed would take the bar out of flow and pin it

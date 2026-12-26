@@ -17,7 +17,7 @@ does not contain. Nothing here shares a template with the corpus.
 
 That matters because the assignment says the system will be run on a separate
 corpus of ~500 dictations from a real user, and that the reviewers will examine
-"which facts, preferences, and episodes Kivi learned". This is the number that
+"which facts, preferences, and episodes SemanticAI learned". This is the number that
 predicts that run. It is expected to be lower than the pipeline score; a
 measured weakness is worth more than an unmeasured claim.
 

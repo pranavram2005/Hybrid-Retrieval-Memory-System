@@ -50,7 +50,7 @@ readme = read("README.md")
 check(
     "Product",
     "Clear semantic-memory use case",
-    "Kivi remembers your work context" in readme,
+    "SemanticAI remembers your work context" in readme,
     "README.md § The use case",
 )
 
@@ -75,7 +75,7 @@ check(
 
 screens = {
     "History/dictation interface": "frontend/src/pages/History.jsx",
-    "Hey Kivi interface": "frontend/src/pages/HeyKivi.jsx",
+    "Hey Semantic interface": "frontend/src/pages/HeySemantic.jsx",
     "Memory interface": "frontend/src/pages/Knowledge.jsx",
     "Evaluation/inspector interface": "frontend/src/pages/Inspector.jsx",
 }
@@ -104,7 +104,7 @@ check(
     "Backend",
     "Persistent transcript storage",
     "transcripts" in tables and n_transcripts > 0,
-    f"SQLite table `transcripts`, {n_transcripts} rows in data/kivi.db",
+    f"SQLite table `transcripts`, {n_transcripts} rows in data/semanticai.db",
 )
 check(
     "Backend",
@@ -155,9 +155,9 @@ check(
 )
 check(
     "Backend",
-    "Hey Kivi answer generation",
-    "def ask" in read("backend/memory/heykivi.py"),
-    "POST /api/hey-kivi/query -> heykivi.ask()",
+    "Hey Semantic answer generation",
+    "def ask" in read("backend/memory/heysemantic.py"),
+    "POST /api/hey-semantic/query -> heysemantic.ask()",
 )
 
 n_abstain = conn.execute("SELECT COUNT(*) FROM query_logs WHERE abstained=1").fetchone()[0]
@@ -326,7 +326,7 @@ for label, method, path in [
     ("GET    /api/memories/{id}", "GET", "/api/memories/{memory_id}"),
     ("PATCH  /api/memories/{id}", "PATCH", "/api/memories/{memory_id}"),
     ("DELETE /api/memories/{id}", "DELETE", "/api/memories/{memory_id}"),
-    ("POST   /api/hey-kivi/query", "POST", "/api/hey-kivi/query"),
+    ("POST   /api/hey-semantic/query", "POST", "/api/hey-semantic/query"),
     ("POST   /api/corpus/import", "POST", "/api/corpus/import"),
     ("GET    /api/evaluation/results", "GET", "/api/evaluation/results"),
     ("POST   /api/system/reset", "POST", "/api/system/reset"),

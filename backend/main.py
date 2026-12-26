@@ -1,4 +1,4 @@
-"""Kivi Semantic Memory - FastAPI application.
+"""SemanticAI Semantic Memory - FastAPI application.
 
 Run from the repository root:
 
@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import __version__
-from backend.api import analytics, heykivi, memories, stream, system, transcripts
+from backend.api import analytics, heysemantic, memories, stream, system, transcripts
 from backend.config import REPO_ROOT, get_settings
 from backend.database.db import init_db
 
@@ -27,18 +27,18 @@ async def lifespan(app: FastAPI):
     """Make sure the schema exists before the first request touches it."""
     settings = get_settings()
     init_db()
-    print(f"[kivi] database   : {settings.db_path}")
-    print(f"[kivi] llm        : {settings.llm_provider} ({settings.llm_model})")
-    print(f"[kivi] embeddings : {settings.embedding_provider} ({settings.embedding_model})")
+    print(f"[semanticai] database   : {settings.db_path}")
+    print(f"[semanticai] llm        : {settings.llm_provider} ({settings.llm_model})")
+    print(f"[semanticai] embeddings : {settings.embedding_provider} ({settings.embedding_model})")
     yield
 
 
 app = FastAPI(
-    title="Kivi Semantic Memory",
+    title="SemanticAI Semantic Memory",
     version=__version__,
     lifespan=lifespan,
     description=(
-        "Kivi learns durable facts, preferences, commitments and work context from a "
+        "SemanticAI learns durable facts, preferences, commitments and work context from a "
         "user's past dictations, keeps every memory traceable to the transcript that "
         "produced it, retrieves only what a question needs, and abstains rather than "
         "inventing an answer."
@@ -56,7 +56,7 @@ app.add_middleware(
 app.include_router(transcripts.router)
 app.include_router(memories.router)
 app.include_router(memories.process_router)
-app.include_router(heykivi.router)
+app.include_router(heysemantic.router)
 app.include_router(system.router)
 app.include_router(system.eval_router)
 app.include_router(analytics.router)

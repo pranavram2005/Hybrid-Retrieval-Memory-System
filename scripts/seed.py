@@ -28,7 +28,7 @@ DEFAULT_CORPUS = REPO_ROOT / "data" / "development_corpus.jsonl"
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Set up Kivi with the development corpus.")
+    parser = argparse.ArgumentParser(description="Set up SemanticAI with the development corpus.")
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     parser.add_argument("--keep", action="store_true", help="Do not reset existing data.")
     parser.add_argument("--limit", type=int, default=None)
@@ -38,7 +38,7 @@ def main() -> int:
     user_id = settings.default_user_id
 
     print("=" * 70)
-    print("Kivi Semantic Memory - seeding")
+    print("SemanticAI Semantic Memory - seeding")
     print("=" * 70)
     print(f"  database   : {settings.db_path}")
     print(f"  llm        : {settings.llm_provider} ({settings.llm_model})")

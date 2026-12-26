@@ -1,5 +1,5 @@
 /**
- * Thin client for the Kivi API.
+ * Thin client for the SemanticAI API.
  *
  * Requests go to a relative /api path; Vite proxies them to the backend on
  * 8000 in development (see vite.config.js), so nothing here needs to know the
@@ -17,7 +17,7 @@ async function request(path, options = {}) {
     });
   } catch (cause) {
     throw new Error(
-      "Could not reach the Kivi backend. Is it running? " +
+      "Could not reach the SemanticAI backend. Is it running? " +
         "Start it with: uvicorn backend.main:app --reload",
     );
   }
@@ -74,7 +74,7 @@ async function stream(path, body, onEvent) {
     });
   } catch (cause) {
     throw new Error(
-      "Could not reach the Kivi backend. Is it running? " +
+      "Could not reach the SemanticAI backend. Is it running? " +
         "Start it with: uvicorn backend.main:app --reload",
     );
   }
@@ -161,19 +161,19 @@ export const api = {
   process: (payload = {}) =>
     request("/memory/process", { method: "POST", body: JSON.stringify(payload) }),
 
-  // ---- hey kivi --------------------------------------------------------
+  // ---- hey semanticai --------------------------------------------------------
   // What to ask next, grounded in the memories the last answer actually used.
   followUps: (queryId, limit = 3) =>
-    request(`/hey-kivi/follow-ups${qs({ query_id: queryId, limit })}`),
+    request(`/hey-semantic/follow-ups${qs({ query_id: queryId, limit })}`),
 
   ask: (question, topK) =>
-    request("/hey-kivi/query", {
+    request("/hey-semantic/query", {
       method: "POST",
       body: JSON.stringify({ question, top_k: topK ?? null }),
     }),
-  history: (limit = 50) => request(`/hey-kivi/history${qs({ limit })}`),
-  queryDetail: (id) => request(`/hey-kivi/queries/${id}`),
-  suggestions: () => request("/hey-kivi/suggestions"),
+  history: (limit = 50) => request(`/hey-semantic/history${qs({ limit })}`),
+  queryDetail: (id) => request(`/hey-semantic/queries/${id}`),
+  suggestions: () => request("/hey-semantic/suggestions"),
 
   // ---- evaluation ------------------------------------------------------
   evaluation: () => request("/evaluation/results"),

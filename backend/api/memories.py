@@ -1,8 +1,8 @@
-"""What Kivi Knows (Screen 3): inspect, correct and forget memories.
+"""What SemanticAI Knows (Screen 3): inspect, correct and forget memories.
 
 The grouped view is deliberately shaped around people, projects, preferences
 and commitments rather than around the database. A user should be able to fix
-what Kivi believes without ever meeting a row id or an embedding.
+what SemanticAI believes without ever meeting a row id or an embedding.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from fastapi import APIRouter, HTTPException, Query
 from backend.config import get_settings
 from backend.llm.embeddings import get_embedder
 from backend.memory import store
-from backend.memory.heykivi import provenance_chain
+from backend.memory.heysemantic import provenance_chain
 from backend.memory.store import ACTIVE, DELETED, REJECTED, SUPERSEDED
 from backend.models.schemas import (
     KnowledgeView,
@@ -60,7 +60,7 @@ def list_memories(
 
 @router.get("/knowledge", response_model=KnowledgeView)
 def knowledge_view() -> KnowledgeView:
-    """Everything Kivi currently believes, arranged for a person to read."""
+    """Everything SemanticAI currently believes, arranged for a person to read."""
     settings = get_settings()
     user_id = settings.default_user_id
     records = store.list_memories(user_id=user_id, statuses=(ACTIVE,), limit=2000)
@@ -163,7 +163,7 @@ def correct_memory(memory_id: int, patch: MemoryPatch) -> MemoryDetail:
     """Apply a user correction.
 
     User edits are recorded in the audit log with actor='user', so the
-    Inspector can distinguish what Kivi learned from what a person fixed.
+    Inspector can distinguish what SemanticAI learned from what a person fixed.
     """
     existing = store.get_memory(memory_id)
     if existing is None:
@@ -216,7 +216,7 @@ def forget_memory(memory_id: int, reason: str | None = None) -> MemoryDetail:
         memory_id=memory_id,
         transcript_id=existing.get("source_transcript_id"),
         event="FORGOTTEN",
-        reason=reason or "the user asked Kivi to forget this",
+        reason=reason or "the user asked SemanticAI to forget this",
         actor="user",
     )
     return get_memory(memory_id)

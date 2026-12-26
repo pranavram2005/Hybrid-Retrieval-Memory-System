@@ -1,4 +1,4 @@
-"""Delete everything Kivi has stored and re-create an empty schema.
+"""Delete everything SemanticAI has stored and re-create an empty schema.
 
     python scripts/reset.py            (asks for confirmation)
     python scripts/reset.py --yes      (does not ask)
@@ -22,7 +22,7 @@ RESULTS_DIR = REPO_ROOT / "evaluation" / "results"
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Wipe the Kivi database.")
+    parser = argparse.ArgumentParser(description="Wipe the SemanticAI database.")
     parser.add_argument("--yes", action="store_true", help="Skip the confirmation prompt.")
     parser.add_argument("--results", action="store_true", help="Also delete evaluation results.")
     args = parser.parse_args()

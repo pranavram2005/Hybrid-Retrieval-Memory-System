@@ -1,4 +1,4 @@
-"""Import a corpus of dictations into Kivi.
+"""Import a corpus of dictations into SemanticAI.
 
     python scripts/import_corpus.py data/development_corpus.jsonl
     python scripts/import_corpus.py reviewer_data.jsonl --reset
@@ -120,7 +120,7 @@ def load_records(path: Path) -> tuple[list[dict], list[str]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Import dictations into Kivi.")
+    parser = argparse.ArgumentParser(description="Import dictations into SemanticAI.")
     parser.add_argument("path", type=Path, help="A .jsonl or .json corpus file.")
     parser.add_argument(
         "--reset",

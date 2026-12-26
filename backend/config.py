@@ -81,7 +81,7 @@ DEFAULT_MODELS = {
 }
 
 DEFAULT_EMBEDDING_MODELS = {
-    "hashing": "kivi-hash-v1",
+    "hashing": "semanticai-hash-v1",
     "openai": "text-embedding-3-small",
     "gemini": "text-embedding-004",
     "sentence-transformers": "all-MiniLM-L6-v2",
@@ -93,45 +93,45 @@ class Settings:
     """Resolved runtime settings."""
 
     # LLM
-    llm_provider: str = field(default_factory=lambda: _env("KIVI_LLM_PROVIDER", "heuristic").lower())
-    llm_model: str = field(default_factory=lambda: _env("KIVI_LLM_MODEL", ""))
+    llm_provider: str = field(default_factory=lambda: _env("SEMANTIC_LLM_PROVIDER", "heuristic").lower())
+    llm_model: str = field(default_factory=lambda: _env("SEMANTIC_LLM_MODEL", ""))
 
     # Embeddings
     embedding_provider: str = field(
-        default_factory=lambda: _env("KIVI_EMBEDDING_PROVIDER", "hashing").lower()
+        default_factory=lambda: _env("SEMANTIC_EMBEDDING_PROVIDER", "hashing").lower()
     )
-    embedding_model: str = field(default_factory=lambda: _env("KIVI_EMBEDDING_MODEL", ""))
-    embedding_dim: int = field(default_factory=lambda: _env_int("KIVI_EMBEDDING_DIM", 512))
+    embedding_model: str = field(default_factory=lambda: _env("SEMANTIC_EMBEDDING_MODEL", ""))
+    embedding_dim: int = field(default_factory=lambda: _env_int("SEMANTIC_EMBEDDING_DIM", 512))
 
     # Storage
     database_url: str = field(
-        default_factory=lambda: _env("KIVI_DATABASE_URL", "sqlite:///data/kivi.db")
+        default_factory=lambda: _env("SEMANTIC_DATABASE_URL", "sqlite:///data/semanticai.db")
     )
 
     # Retrieval
-    retrieval_top_k: int = field(default_factory=lambda: _env_int("KIVI_RETRIEVAL_TOP_K", 8))
+    retrieval_top_k: int = field(default_factory=lambda: _env_int("SEMANTIC_RETRIEVAL_TOP_K", 8))
     retrieval_candidates: int = field(
-        default_factory=lambda: _env_int("KIVI_RETRIEVAL_CANDIDATES", 60)
+        default_factory=lambda: _env_int("SEMANTIC_RETRIEVAL_CANDIDATES", 60)
     )
-    semantic_weight: float = field(default_factory=lambda: _env_float("KIVI_SEMANTIC_WEIGHT", 0.55))
-    lexical_weight: float = field(default_factory=lambda: _env_float("KIVI_LEXICAL_WEIGHT", 0.30))
-    recency_weight: float = field(default_factory=lambda: _env_float("KIVI_RECENCY_WEIGHT", 0.15))
+    semantic_weight: float = field(default_factory=lambda: _env_float("SEMANTIC_SEMANTIC_WEIGHT", 0.55))
+    lexical_weight: float = field(default_factory=lambda: _env_float("SEMANTIC_LEXICAL_WEIGHT", 0.30))
+    recency_weight: float = field(default_factory=lambda: _env_float("SEMANTIC_RECENCY_WEIGHT", 0.15))
     min_retrieval_score: float = field(
-        default_factory=lambda: _env_float("KIVI_MIN_RETRIEVAL_SCORE", 0.12)
+        default_factory=lambda: _env_float("SEMANTIC_MIN_RETRIEVAL_SCORE", 0.12)
     )
 
     # Extraction
     min_memory_confidence: float = field(
-        default_factory=lambda: _env_float("KIVI_MIN_MEMORY_CONFIDENCE", 0.45)
+        default_factory=lambda: _env_float("SEMANTIC_MIN_MEMORY_CONFIDENCE", 0.45)
     )
 
     # Server
-    default_user_id: str = field(default_factory=lambda: _env("KIVI_DEFAULT_USER_ID", "user_demo"))
-    api_host: str = field(default_factory=lambda: _env("KIVI_API_HOST", "127.0.0.1"))
-    api_port: int = field(default_factory=lambda: _env_int("KIVI_API_PORT", 8000))
+    default_user_id: str = field(default_factory=lambda: _env("SEMANTIC_DEFAULT_USER_ID", "user_demo"))
+    api_host: str = field(default_factory=lambda: _env("SEMANTIC_API_HOST", "127.0.0.1"))
+    api_port: int = field(default_factory=lambda: _env_int("SEMANTIC_API_PORT", 8000))
     cors_origins: str = field(
         default_factory=lambda: _env(
-            "KIVI_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+            "SEMANTIC_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         )
     )
 
@@ -140,7 +140,7 @@ class Settings:
             self.llm_model = DEFAULT_MODELS.get(self.llm_provider, "heuristic")
         if not self.embedding_model:
             self.embedding_model = DEFAULT_EMBEDDING_MODELS.get(
-                self.embedding_provider, "kivi-hash-v1"
+                self.embedding_provider, "semanticai-hash-v1"
             )
 
     @property

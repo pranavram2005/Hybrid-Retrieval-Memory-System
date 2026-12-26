@@ -2,7 +2,7 @@
 
 Deliberately built on the standard library `sqlite3` module rather than an ORM:
 the schema is small, the queries are explicit, and a reviewer can open
-`data/kivi.db` with any SQLite browser and see exactly what the system knows.
+`data/semanticai.db` with any SQLite browser and see exactly what the system knows.
 """
 
 from __future__ import annotations

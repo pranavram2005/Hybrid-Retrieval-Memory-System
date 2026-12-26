@@ -1,5 +1,5 @@
 /**
- * Screen 2 — Hey Kivi.
+ * Screen 2 — Hey Semantic.
  *
  * The product itself: a question goes in, an answer comes back, and the
  * memories behind it are named.
@@ -9,10 +9,10 @@
  * things, so each gets its own colour, icon and wording before you read a word
  * of the answer:
  *
- *   grounded     Kivi found support and is telling you what it knows
- *   not in       Kivi looked and has nothing — it is refusing, not failing
+ *   grounded     SemanticAI found support and is telling you what it knows
+ *   not in       SemanticAI looked and has nothing — it is refusing, not failing
  *     history
- *   conflicting  Kivi holds two live answers and will not pick one for you
+ *   conflicting  SemanticAI holds two live answers and will not pick one for you
  *
  * Confidence sits on the answer rather than buried in diagnostics, right next
  * to the independent support check — deliberately side by side, because they
@@ -26,12 +26,12 @@ import { useEffect, useRef, useState } from "react";
 import { api, formatPercent, formatStamp } from "../services/api";
 import { ErrorBanner, PageHead, Pill, Spinner, TypePill } from "../components/ui";
 
-export default function HeyKivi({ onRefresh }) {
+export default function HeySemantic({ onRefresh }) {
   const [turns, setTurns] = useState([]);
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   // "ask" queries memory; "dictate" adds to it. Both live on this screen
-  // because Hey Kivi is meant to be the one place you talk to Kivi — dictation
+  // because Hey Semantic is meant to be the one place you talk to SemanticAI — dictation
   // is a thing you do *inside* the conversation, not a separate destination.
   const [mode, setMode] = useState("ask");
   const [application, setApplication] = useState("Notes");
@@ -70,7 +70,7 @@ export default function HeyKivi({ onRefresh }) {
     // Only the count, so the button can say how much there is - or not appear.
     api.history(50).then((rows) => setEarlier(rows.length)).catch(() => setEarlier(0));
 
-    // A question can be deep-linked: #/kivi?q=When%20is%20my%20meeting…
+    // A question can be deep-linked: #/semanticai?q=When%20is%20my%20meeting…
     // Useful for sharing a specific result, and for pointing a reviewer at one.
     const query = window.location.hash.split("?")[1];
     const q = query ? new URLSearchParams(query).get("q") : null;
@@ -87,7 +87,7 @@ export default function HeyKivi({ onRefresh }) {
       return;
     }
     const last = turns[turns.length - 1];
-    if (last && (last.role === "kivi" || last.role === "learned")) {
+    if (last && (last.role === "semanticai" || last.role === "learned")) {
       replyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
       endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -137,7 +137,7 @@ export default function HeyKivi({ onRefresh }) {
       }
       setTurns((prev) => [
         ...prev,
-        { role: "kivi", answer, stages: trace.filter((e) => !e.pending) },
+        { role: "semanticai", answer, stages: trace.filter((e) => !e.pending) },
       ]);
       api.queryAnalytics().then(setStats).catch(() => {});
       if (answer.query_id) {
@@ -222,7 +222,7 @@ export default function HeyKivi({ onRefresh }) {
         .reverse()
         .flatMap((row) => [
           { role: "user", text: row.question },
-          { role: "kivi", answer: row, restored: true },
+          { role: "semanticai", answer: row, restored: true },
         ]);
       setTurns((prev) => [...restored, ...prev]);
       setEarlier(0);
@@ -239,9 +239,9 @@ export default function HeyKivi({ onRefresh }) {
   return (
     <div className="page page--chat">
       <PageHead
-        eyebrow="screen 2 · hey kivi"
+        eyebrow="screen 2 · hey semanticai"
         title="Ask, and see why"
-        lede="Kivi answers only from what it has learned in your dictations. Every answer shows the memories behind it — and says so plainly when your history does not contain the answer."
+        lede="SemanticAI answers only from what it has learned in your dictations. Every answer shows the memories behind it — and says so plainly when your history does not contain the answer."
       />
 
       <ErrorBanner error={error} />
@@ -295,8 +295,8 @@ export default function HeyKivi({ onRefresh }) {
           ),
         )}
         {asking ? (
-          <div className="turn turn--kivi">
-            <KiviMark />
+          <div className="turn turn--semanticai">
+            <SemanticMark />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="thinking">
                 <Spinner />
@@ -344,7 +344,7 @@ export default function HeyKivi({ onRefresh }) {
             className="field ask__field"
             placeholder={
               dictateMode
-                ? "Say something about your work — Kivi decides what to keep…"
+                ? "Say something about your work — SemanticAI decides what to keep…"
                 : "Ask about your work…"
             }
             value={question}
@@ -390,10 +390,10 @@ export default function HeyKivi({ onRefresh }) {
 }
 
 /* --------------------------------------------------------------- identity */
-function KiviMark() {
+function SemanticMark() {
   return (
-    <span className="kivi-mark" aria-hidden="true">
-      <span className="kivi-mark__dot" />
+    <span className="semanticai-mark" aria-hidden="true">
+      <span className="semanticai-mark__dot" />
     </span>
   );
 }
@@ -401,7 +401,7 @@ function KiviMark() {
 /* ---------------------------------------------------------------- welcome */
 function Welcome({ suggestions, onPick, stats, earlier, onEarlier, loadingEarlier }) {
   // Grouped by what each question *demonstrates*, so the first thing a new
-  // reader learns is that Kivi can also refuse — the behaviour the product is
+  // reader learns is that SemanticAI can also refuse — the behaviour the product is
   // really built around.
   const groups = [
     { label: "Recall", match: /prepare|discussing|say about|owe/i },
@@ -415,7 +415,7 @@ function Welcome({ suggestions, onPick, stats, earlier, onEarlier, loadingEarlie
   return (
     <div className="welcome">
       <div className="welcome__intro">
-        <KiviMark />
+        <SemanticMark />
         <p>
           Ask me about the people you work with, what you have coming up, or what you still
           owe someone. I'll only tell you what you've actually said — and I'll say so when
@@ -517,7 +517,7 @@ function narrate(stage) {
       const asking = list(f("asking for"));
       const must = list(f("must be mentioned"));
       const bits = [];
-      if (names && names !== "nobody Kivi knows") bits.push(`Recognised ${names}`);
+      if (names && names !== "nobody SemanticAI knows") bits.push(`Recognised ${names}`);
       else bits.push("No name it already knows");
       if (asking) bits.push(`asking ${ASKING[asking] || `about ${asking}`}`);
       let out = bits.join(", ") + ".";
@@ -761,7 +761,7 @@ function fromDiagnostics(answer) {
         ["scored", d.memories_considered],
         ["kept", d.memories_retrieved],
         ["asking for", answer.intent],
-        ["names", answer.entities?.join(", ") || "nobody Kivi knows"],
+        ["names", answer.entities?.join(", ") || "nobody SemanticAI knows"],
       ].filter(([, v]) => v !== undefined && v !== null),
     },
     {
@@ -801,8 +801,8 @@ function Answer({ answer, stages = [], restored = false, innerRef = null }) {
   const confidence = answer.confidence ?? 0;
 
   return (
-    <div className="turn turn--kivi" ref={innerRef}>
-      <KiviMark />
+    <div className="turn turn--semanticai" ref={innerRef}>
+      <SemanticMark />
 
       <div className="answer">
         {/* the status of the claim, before the words of it */}
@@ -852,7 +852,7 @@ function Answer({ answer, stages = [], restored = false, innerRef = null }) {
           <div className="sources">
             {answer.sources.map((source) => (
               <div className="source" key={source.memory_id}>
-                {/* A negative id is a rescued dictation, not a memory — Kivi
+                {/* A negative id is a rescued dictation, not a memory — SemanticAI
                     never learned it, so label it rather than showing "#-31". */}
                 <div className="source__id mono">
                   {source.memory_id < 0 ? `dictation #${-source.memory_id}` : `#${source.memory_id}`}
@@ -956,9 +956,9 @@ function ScoreBar({ row }) {
 
 /* ---------------------------------------------------------------- learned */
 /**
- * Kivi's reply to a dictation: what it took from what you just said.
+ * SemanticAI's reply to a dictation: what it took from what you just said.
  *
- * This is the moment the whole product turns on — you say something, and Kivi
+ * This is the moment the whole product turns on — you say something, and SemanticAI
  * tells you, immediately and in your own words, what it will now remember. It
  * also tells you when it decided to remember *nothing*, with the reason, which
  * is the more important half: a memory system you cannot see deciding is one
@@ -971,8 +971,8 @@ function Learned({ transcript, stages = [], innerRef = null }) {
   const ignored = !memories.length;
 
   return (
-    <div className="turn turn--kivi" ref={innerRef}>
-      <KiviMark />
+    <div className="turn turn--semanticai" ref={innerRef}>
+      <SemanticMark />
 
       <div className="answer">
         <div className={`verdict verdict--${ignored ? "muted" : "good"}`}>

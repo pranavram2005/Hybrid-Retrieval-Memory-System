@@ -1,7 +1,7 @@
 -- Deleting a dictation.
 --
 -- A person who dictated something into the wrong window, or said something they
--- would rather Kivi did not keep, needs a way to remove it. The assignment asks
+-- would rather SemanticAI did not keep, needs a way to remove it. The assignment asks
 -- how the person "remains in control without becoming the administrator of the
 -- system", and a memory store with no delete fails that.
 --

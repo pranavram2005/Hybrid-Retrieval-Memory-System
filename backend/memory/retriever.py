@@ -13,7 +13,7 @@ each one fails in a different place:
               confidence, and memory status
 
 Superseded memories are retrieved but heavily demoted: they never answer a
-question, yet keeping them in the candidate set is what lets Kivi say
+question, yet keeping them in the candidate set is what lets SemanticAI say
 "it moved from 3 PM" and lets the Inspector show the correction.
 """
 
@@ -189,14 +189,14 @@ def retrieve(
         "to appear in an answer for it to count as one.",
         facts=[
             ("asking for", plan.intent.replace("_", " ")),
-            ("names", plan.entities or "nobody Kivi knows"),
+            ("names", plan.entities or "nobody SemanticAI knows"),
             ("must be mentioned", plan.residual_tokens[:6] or "-"),
             ("ranks on", plan.discriminative_tokens[:6] or "-"),
             ("also searches for", plan.expansion_terms[:6] or "-"),
             ("time-sensitive", "yes - recency counts 1.8x" if plan.time_sensitive else "no"),
         ],
         note=(
-            f"{plan.entities[0]} is a name Kivi has already learned, so it becomes a "
+            f"{plan.entities[0]} is a name SemanticAI has already learned, so it becomes a "
             "filter as well as a scoring bonus."
             if plan.entities
             else "No known name in the question, so nothing gets filtered out later - "
@@ -378,7 +378,7 @@ def retrieve(
             + type_bonus
             + coverage
         )
-        # A memory Kivi was unsure about should not outrank one it was sure of.
+        # A memory SemanticAI was unsure about should not outrank one it was sure of.
         score *= 0.75 + 0.25 * float(memory.get("confidence") or 0.5)
 
         if memory["status"] != STATUS_ACTIVE:
@@ -402,7 +402,7 @@ def retrieve(
         "score",
         "Score every memory on six signals",
         "Three of them carry a configurable weight; three are structural bonuses added "
-        "outright. The total is scaled by how confident Kivi was when it learned the "
+        "outright. The total is scaled by how confident SemanticAI was when it learned the "
         "memory, and cut to 45% if the memory has since been corrected.",
         facts=[
             ("scored", len(scored)),
@@ -448,7 +448,7 @@ def retrieve(
     )
 
     # An entity named in the question acts as a filter, not just a bonus: if
-    # Kivi knows about "Rahul", a memory that never mentions Rahul is not an
+    # SemanticAI knows about "Rahul", a memory that never mentions Rahul is not an
     # answer to a question about Rahul, however similar it looks.
     #
     # Preferences are the exception. "Keep my client emails short" is about the
@@ -541,7 +541,7 @@ def to_answer_context(result: RetrievalResult) -> list[dict[str, Any]]:
     """Shape retrieved memories for the answering prompt.
 
     Includes a short excerpt of the source transcript, so the model can ground
-    a claim in the user's actual words rather than only in Kivi's paraphrase.
+    a claim in the user's actual words rather than only in SemanticAI's paraphrase.
     """
     # Reconciliation already decided which of these disagree with each other.
     # Passing that through is what stops an answer listing two contradictory

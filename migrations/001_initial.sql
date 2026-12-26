@@ -1,5 +1,5 @@
 -- ===========================================================================
--- Kivi Semantic Memory - initial schema (SQLite)
+-- SemanticAI Semantic Memory - initial schema (SQLite)
 --
 -- Design notes
 --  * `transcripts` is the immutable record of what the user actually said.
@@ -9,10 +9,10 @@
 --    exact dictation that produced it.
 --  * Memories are never hard-deleted by the pipeline. They move between
 --    statuses (ACTIVE / SUPERSEDED / DELETED / REJECTED) so that the history of
---    what Kivi believed, and when it stopped believing it, stays inspectable.
+--    what SemanticAI believed, and when it stopped believing it, stays inspectable.
 --  * `memory_events` is an append-only audit log: why a memory was created,
 --    superseded, edited or forgotten.
---  * `query_logs` records every Hey Kivi turn with its retrieval set, its used
+--  * `query_logs` records every Hey Semantic turn with its retrieval set, its used
 --    set, latencies, token usage and cost - this is what Screen 4 renders.
 -- ===========================================================================
 
@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS transcripts (
     user_id             TEXT    NOT NULL,
     external_id         TEXT,                    -- id from the imported corpus
     raw_asr             TEXT    NOT NULL,        -- unpolished speech recogniser output
-    formatted_text      TEXT    NOT NULL,        -- what Kivi actually typed
+    formatted_text      TEXT    NOT NULL,        -- what SemanticAI actually typed
     application         TEXT,                    -- Slack / Notes / Mail / ...
     timestamp           TEXT    NOT NULL,        -- ISO-8601, when it was dictated
     metadata            TEXT    NOT NULL DEFAULT '{}',
@@ -87,7 +87,7 @@ CREATE INDEX IF NOT EXISTS idx_memories_slot
 -- --------------------------------------------------------------------------
 -- Typed links between memories: what superseded what, what contradicts what,
 -- what duplicates what. This is the graph a reviewer walks to understand how
--- Kivi's beliefs changed over time.
+-- SemanticAI's beliefs changed over time.
 CREATE TABLE IF NOT EXISTS memory_relations (
     id                  INTEGER PRIMARY KEY AUTOINCREMENT,
     memory_id           INTEGER NOT NULL REFERENCES memories (id) ON DELETE CASCADE,
@@ -144,7 +144,7 @@ CREATE INDEX IF NOT EXISTS idx_extraction_transcript
     ON extraction_runs (transcript_id);
 
 -- --------------------------------------------------------------------------
--- One row per Hey Kivi turn. Everything Screen 4 needs lives here.
+-- One row per Hey Semantic turn. Everything Screen 4 needs lives here.
 CREATE TABLE IF NOT EXISTS query_logs (
     id                  INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id             TEXT    NOT NULL,

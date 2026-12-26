@@ -1,6 +1,6 @@
-# Kivi Semantic Memory
+# SemanticAI Semantic Memory
 
-**Kivi learns durable work context from a user's past dictations, and Hey Kivi
+**SemanticAI learns durable work context from a user's past dictations, and Hey Semantic
 uses it to answer questions — citing the memories behind every answer, and
 saying plainly when it does not know.**
 
@@ -22,7 +22,7 @@ saying plainly when it does not know.**
 - [Retrieval](#retrieval)
   - [Would a vector database help?](#would-a-vector-database-help)
   - [The rescue: when nothing was learned](#the-rescue-when-nothing-was-learned)
-- [How Hey Kivi answers](#how-hey-kivi-answers)
+- [How Hey Semantic answers](#how-hey-semantic-answers)
 - [Provenance](#provenance)
 - [User control](#user-control)
 - [The screens](#the-screens)
@@ -50,8 +50,8 @@ stored state, real retrieval and real model decisions:
   answers generated **only** from what was retrieved.
 - Every answer names the memories it used; every memory traces to the transcript
   that produced it; every transcript is the user's own words.
-- When memory does not support an answer, Kivi says so. When memory disagrees
-  with itself, Kivi says that too.
+- When memory does not support an answer, SemanticAI says so. When memory disagrees
+  with itself, SemanticAI says that too.
 
 Nothing is hardcoded to the development corpus. Import a different one and the
 whole product — including the suggested questions and the groupings on the
@@ -61,11 +61,11 @@ memory screen — follows the new data.
 
 ## The use case
 
-> **Kivi remembers your work context — the people, the projects, what's
+> **SemanticAI remembers your work context — the people, the projects, what's
 > scheduled, what you owe, and how you like things written — so you can ask
 > what you need to prepare without repeating yourself.**
 
-Deliberately narrow. Kivi does not try to be a general assistant, summarise the
+Deliberately narrow. SemanticAI does not try to be a general assistant, summarise the
 user to themselves, infer mood, score relationships, or fill gaps from the
 calendar. It answers questions about work context from dictations, and refuses
 everything else.
@@ -77,7 +77,7 @@ everything else.
 ```
                         ┌──────────────────────────┐
                         │  React + Vite frontend   │
-                        │  History · Hey Kivi ·    │
+                        │  History · Hey Semantic ·    │
                         │  Knows · Inspector       │
                         └────────────┬─────────────┘
                                      │  /api
@@ -86,7 +86,7 @@ everything else.
                         └────────────┬─────────────┘
               ┌──────────────────────┼──────────────────────┐
               ▼                      ▼                      ▼
-      Transcript ingestion    Memory engine           Hey Kivi query
+      Transcript ingestion    Memory engine           Hey Semantic query
       (immutable store)       extract → resolve       plan → retrieve
               │               → embed → store         → answer → verify
               │                                       └ abstained? rescue
@@ -94,7 +94,7 @@ everything else.
               └──────────────────────┼──────────────────────┘
                                      ▼
                         ┌──────────────────────────┐
-                        │   SQLite (data/kivi.db)  │
+                        │   SQLite (data/semanticai.db)  │
                         │  transcripts · memories  │
                         │  relations · events      │
                         │  extraction_runs         │
@@ -156,13 +156,13 @@ subject is not new information, it is an update to a specific belief.
 
 | Status | Meaning | Retrieved? |
 | --- | --- | --- |
-| `ACTIVE` | Kivi's current belief | yes |
+| `ACTIVE` | SemanticAI's current belief | yes |
 | `SUPERSEDED` | Replaced by a correction | retrieved but heavily demoted; never answers |
 | `REJECTED` | Extracted but below the confidence threshold | never |
-| `DELETED` | The user asked Kivi to forget it | never |
+| `DELETED` | The user asked SemanticAI to forget it | never |
 
 Keeping superseded and rejected rows is a deliberate product decision. It is
-what lets Kivi say *"it was moved from 3 PM"*, lets the user put back something
+what lets SemanticAI say *"it was moved from 3 PM"*, lets the user put back something
 they forgot by mistake, and lets a reviewer see what the system chose **not** to
 believe — which is usually more interesting than what it kept.
 
@@ -179,7 +179,7 @@ believe — which is usually more interesting than what it kept.
   does, and who did it (`system` or `user`).
 - **`extraction_runs`** — one row per dictation processed, with the decision,
   the rationale, tokens, latency and cost.
-- **`query_logs`** — one row per Hey Kivi turn, with the full retrieval ranking.
+- **`query_logs`** — one row per Hey Semantic turn, with the full retrieval ranking.
 - **`eval_runs` / `eval_results`** — persisted evaluation runs.
 
 ---
@@ -244,7 +244,7 @@ produced by whichever engine did the extraction, and engines are not perfectly
 consistent: the same appointment gets filed under "Priya" one day and "Priya
 Vault rollout" the next. An exact `(subject, attribute)` match then loses the
 correction *silently* — the new memory lands beside the old one, both stay
-active, and nothing looks broken until Kivi reports a conflict about a meeting
+active, and nothing looks broken until SemanticAI reports a conflict about a meeting
 that was simply moved. Slot lookup therefore tries an exact match first and a
 containment match second (either direction, same attribute), and the engine's
 `resolve` still makes the final call. Prompting for consistency helps; relying
@@ -308,13 +308,13 @@ do different jobs:
 
 - **residual tokens** decide *abstention* — topic words that must appear
   somewhere in memory. *"When is Rahul's birthday"* leaves `birthday`, which
-  appears nowhere, so Kivi refuses.
+  appears nowhere, so SemanticAI refuses.
 - **discriminative tokens** decide *ranking* — the words separating the right
   memory from the merely related. *"Who manages Project Cobalt"* and *"who is on
   Project Cobalt"* have the same entity and the same residuals; only the verb
   tells them apart.
 
-**A named entity filters, it does not merely boost.** If Kivi knows about
+**A named entity filters, it does not merely boost.** If SemanticAI knows about
 Priya, a memory that never mentions Priya is not an answer to a question about
 Priya, however similar it looks. Preference memories are exempt — *"keep my
 client emails short"* is about the user, but it is exactly what should shape a
@@ -328,7 +328,7 @@ sentence better than the one sentence containing *finance*.
 ### Would a vector database help?
 
 The usual next question, so here is the measurement rather than an opinion.
-Kivi is already retrieval-augmented generation — a question retrieves
+SemanticAI is already retrieval-augmented generation — a question retrieves
 memories, the memories go to the engine, the engine writes from them and from
 nothing else. What FAISS or a hosted vector database would replace is the
 *index*: how the nearest vectors are found, not how well they answer.
@@ -338,7 +338,7 @@ installation, 402 memories at 512 dimensions:
 
 | Approach | Time | Exact? |
 | --- | ---: | --- |
-| What Kivi does now — a Python loop | 123 ms | yes |
+| What SemanticAI does now — a Python loop | 123 ms | yes |
 | The same scan as one `numpy` matmul | 0.13 ms | yes |
 | An approximate index (FAISS et al.) | — | no, by design |
 
@@ -434,7 +434,7 @@ The first was unreachable before this path existed.
 
 ---
 
-## How Hey Kivi answers
+## How Hey Semantic answers
 
 ```
 question → plan → retrieve → answer → verify → log
@@ -442,7 +442,7 @@ question → plan → retrieve → answer → verify → log
 
 The answering prompt receives the question, the retrieved memories with their
 status, and a short excerpt of each source transcript — so a claim can be
-grounded in the user's actual words rather than only in Kivi's paraphrase. The
+grounded in the user's actual words rather than only in SemanticAI's paraphrase. The
 rules are explicit: use only the supplied memory; cite what you use; abstain if
 it is not there; surface conflicts rather than resolving them.
 
@@ -462,7 +462,7 @@ things:
 | **Abstention** | *"I don't have anything about Rahul's birthday in your history. What I do have: Meeting with Rahul on Thursday about enterprise pricing."* |
 | **Conflict** | *"I found 3 different answers in your history and I'm not confident which one is current: 'Monday at 10 AM'; 'Tuesday at 2 PM'. You may want to confirm which one still stands."* |
 
-An abstention that also offers what Kivi *does* know is more useful than a bare
+An abstention that also offers what SemanticAI *does* know is more useful than a bare
 "I don't know", and still refuses to answer the question that was asked.
 
 ---
@@ -480,7 +480,7 @@ Answer
 
 Available three ways: under every answer in the UI, as a step-by-step trace in
 the Inspector, and over HTTP at `GET /api/memories/{id}` and
-`GET /api/hey-kivi/queries/{id}`.
+`GET /api/hey-semantic/queries/{id}`.
 
 `query_logs` distinguishes memories **retrieved** from memories **used**, and
 stores the per-signal score of every candidate — so "why did it pick that one?"
@@ -490,11 +490,11 @@ is answerable after the fact, not just live.
 
 ## User control
 
-On **What Kivi Knows**, every memory can be:
+On **What SemanticAI Knows**, every memory can be:
 
 - **Corrected** — edit the text. The embedding is recomputed, so retrieval
   follows the correction instead of continuing to find the old wording. The edit
-  is logged with `actor='user'`, distinguishing what Kivi learned from what a
+  is logged with `actor='user'`, distinguishing what SemanticAI learned from what a
   person fixed.
 - **Forgotten** — moves to `DELETED`. Excluded from every retrieval path, never
   destroyed.
@@ -503,7 +503,7 @@ On **What Kivi Knows**, every memory can be:
 On **History**, a dictation itself can be **deleted**. Correcting a memory
 assumes the dictation should have been remembered and only the wording was
 wrong. Deleting covers the other case: something said into the wrong window, or
-said and then regretted, where the right answer is that Kivi should not have it
+said and then regretted, where the right answer is that SemanticAI should not have it
 at all.
 
 Deleting is reversible and non-destructive, for the same reason forgetting a
@@ -533,9 +533,9 @@ it belongs.
 
 | Screen | Purpose |
 | --- | --- |
-| **History** | The dictation feed, grouped by day. Opening one shows the raw ASR, the formatted text, and what Kivi learned — or why it learned nothing. New dictations can be added live. |
-| **Hey Kivi** | The product. Question in, grounded answer out, memories used printed underneath. Each stage of the pipeline reports itself *while the question runs*, carrying what it actually computed; "Show working" reveals the full retrieval ranking. The composer also has a **Dictate** mode: speak into the same box and Kivi replies with what it decided to remember — or that it decided to remember nothing, and why. |
-| **What Kivi Knows** | Current understanding grouped by people, projects, coming up, commitments and preferences — plus an archive of everything replaced or forgotten. |
+| **History** | The dictation feed, grouped by day. Opening one shows the raw ASR, the formatted text, and what SemanticAI learned — or why it learned nothing. New dictations can be added live. |
+| **Hey Semantic** | The product. Question in, grounded answer out, memories used printed underneath. Each stage of the pipeline reports itself *while the question runs*, carrying what it actually computed; "Show working" reveals the full retrieval ranking. The composer also has a **Dictate** mode: speak into the same box and SemanticAI replies with what it decided to remember — or that it decided to remember nothing, and why. |
+| **What SemanticAI Knows** | Current understanding grouped by people, projects, coming up, commitments and preferences — plus an archive of everything replaced or forgotten. |
 | **Inspector** | For reviewers. The evaluation run with failures shown first, corpus statistics, the query log, and full provenance traces. |
 | **How it works** | The shape of the machine, in seven sections and ten diagrams: what happens to a dictation, how a correction is decided, what a question goes through, what is stored, the algorithms and why these ones, whether a vector database would help, and the techniques that were considered and left out — each with the measurement that decided it. |
 
@@ -558,13 +558,13 @@ If the stream fails — a proxy that buffers event-streams, an older backend —
 the client falls back to the plain `POST` and loses the trace, not the answer.
 
 Dictation appears on two screens on purpose. History is the archive — where
-you go to look something up. Hey Kivi is the conversation, and the assignment
+you go to look something up. Hey Semantic is the conversation, and the assignment
 is explicit that dictation should become "one of the tools available inside
 that interface" rather than a separate destination. Putting the composer there
-closes the loop in one place: you say something, Kivi tells you what it took
+closes the loop in one place: you say something, SemanticAI tells you what it took
 from it, and you can ask about it in the next breath.
 
-The interface takes Kivi's own design language from
+The interface takes SemanticAI's own design language from
 [heykivi.ai](https://heykivi.ai) — the dusk palette, Fraunces / Switzer / Geist
 Mono, the film grain over the ground — and stays dark throughout. Three rules
 hold it together:
@@ -627,7 +627,7 @@ Two caveats worth stating plainly:
    engine assembles answers from stored memory text and cannot write a sentence
    that is not already in memory. That is a real property worth having, but it
    is a weaker claim than an LLM achieving the same number. Re-run with
-   `KIVI_LLM_PROVIDER=anthropic` to measure the harder case.
+   `SEMANTIC_LLM_PROVIDER=anthropic` to measure the harder case.
 
 Source expectations are treated as metrics rather than hard failures when the
 case already proves correctness another way: a 500-dictation corpus of one
@@ -696,7 +696,7 @@ preference 4/5 · provenance 3/3 · retrieval 7/7.
 
 Left in deliberately, and reproducible.
 
-**`eval_008` — "How do I prefer my meeting summaries?"** Kivi returns two true
+**`eval_008` — "How do I prefer my meeting summaries?"** SemanticAI returns two true
 preferences about summaries, but not the specific "bullet points" one the case
 asks for. Nothing wrong is said; the most relevant thing is not said. Worth
 being precise about the cause, because it decides what would fix it: the run
@@ -705,7 +705,7 @@ never entered the ranked eight at all. It is a recall failure, not an ordering
 one — reranking the eight could not have reached it.
 
 **`eval_402` — "When is the Atlas pricing sign-off with Sarah?"** Two live times
-exist and Kivi answers with one instead of flagging the disagreement. The two
+exist and SemanticAI answers with one instead of flagging the disagreement. The two
 dictations phrase the appointment differently enough that the topic-overlap test
 does not cluster them, so the conflict is never detected. This is the clearest
 limitation of a lexical engine: it compares words, not meaning.
@@ -888,9 +888,9 @@ Known and honest.
 ## Repository map
 
 ```
-kivi-semantic-memory/
+semanticai-memory/
 ├── backend/
-│   ├── api/            transcripts · memories · hey-kivi · stream · system/evaluation
+│   ├── api/            transcripts · memories · hey-semantic · stream · system/evaluation
 │   ├── database/       SQLite connection, migrations, vector packing
 │   ├── llm/
 │   │   ├── engine.py       ReasoningEngine: extract / resolve / answer
@@ -902,7 +902,7 @@ kivi-semantic-memory/
 │   │   ├── extractor.py    transcript → memories, with reconciliation
 │   │   ├── retriever.py    six-signal hybrid ranking
 │   │   ├── query.py        question → intent, entities, residual/discriminative
-│   │   ├── heykivi.py      ask() + support verification + provenance
+│   │   ├── heysemantic.py      ask() + support verification + provenance
 │   │   ├── store.py        every read and write
 │   │   ├── trace.py        the stage events the pipeline reports as it runs
 │   │   └── text.py         tokenisation and vocabularies
@@ -910,8 +910,8 @@ kivi-semantic-memory/
 │   ├── config.py       settings + model price table
 │   └── main.py         FastAPI app
 ├── frontend/src/
-│   ├── pages/          History · HeyKivi · Knowledge · Inspector · HowItWorks
-│   ├── styles/kivi.css Kivi's design tokens
+│   ├── pages/          History · HeySemantic · Knowledge · Inspector · HowItWorks
+│   ├── styles/semanticai.css SemanticAI's design tokens
 │   └── services/api.js
 ├── data/development_corpus.jsonl      500 records
 ├── evaluation/

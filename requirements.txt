@@ -13,7 +13,7 @@ python-multipart==0.0.20
 # needs none of them; import failures are handled gracefully).
 anthropic>=0.42.0
 
-# Optional providers - uncomment if you set KIVI_LLM_PROVIDER accordingly.
+# Optional providers - uncomment if you set SEMANTIC_LLM_PROVIDER accordingly.
 # groq>=0.11.0
 # openai>=1.59.0
 # google-genai>=0.3.0

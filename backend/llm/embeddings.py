@@ -7,7 +7,7 @@ nothing, and produces byte-identical results on every machine - which is what
 makes the evaluation in this repo reproducible.
 
 `openai`, `gemini` and `sentence-transformers` are drop-in alternatives for
-anyone who wants true distributional semantics; set KIVI_EMBEDDING_PROVIDER.
+anyone who wants true distributional semantics; set SEMANTIC_EMBEDDING_PROVIDER.
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ class HashingEmbedder(EmbeddingProvider):
     BIGRAM_WEIGHT = 0.6
     CHARGRAM_WEIGHT = 0.30
 
-    def __init__(self, dim: int = 512, model: str = "kivi-hash-v1") -> None:
+    def __init__(self, dim: int = 512, model: str = "semanticai-hash-v1") -> None:
         self.dim = max(64, dim)
         self.model = model
 
@@ -191,11 +191,11 @@ def build_embedder(
             return SentenceTransformerEmbedder(model=model or "all-MiniLM-L6-v2")
     except Exception as exc:  # pragma: no cover - depends on optional packages
         print(
-            f"[kivi] embedding provider '{provider}' unavailable ({exc}); "
+            f"[semanticai] embedding provider '{provider}' unavailable ({exc}); "
             f"falling back to 'hashing'."
         )
 
-    return HashingEmbedder(dim=dim, model="kivi-hash-v1")
+    return HashingEmbedder(dim=dim, model="semanticai-hash-v1")
 
 
 @lru_cache(maxsize=1)

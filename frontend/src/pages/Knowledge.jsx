@@ -1,7 +1,7 @@
 /**
- * Screen 3 — What Kivi Knows.
+ * Screen 3 — What SemanticAI Knows.
  *
- * Kivi's current understanding, arranged the way a person thinks about their
+ * SemanticAI's current understanding, arranged the way a person thinks about their
  * work: the people, the projects, what's coming up, what they owe, and how they
  * like things written.
  *
@@ -96,7 +96,7 @@ export default function Knowledge({ onRefresh }) {
     return (
       <div className="page">
         <div className="row muted" style={{ padding: "40px 0" }}>
-          <Spinner /> Reading Kivi's memory…
+          <Spinner /> Reading SemanticAI's memory…
         </div>
       </div>
     );
@@ -107,9 +107,9 @@ export default function Knowledge({ onRefresh }) {
   return (
     <div className="page">
       <PageHead
-        eyebrow="screen 3 · what kivi knows"
-        title="What Kivi has understood"
-        lede="Not a transcript — an understanding. This is everything Kivi currently believes about your work, in your language rather than the database's. Correct anything that's wrong; forget anything it shouldn't have kept."
+        eyebrow="screen 3 · what semanticai knows"
+        title="What SemanticAI has understood"
+        lede="Not a transcript — an understanding. This is everything SemanticAI currently believes about your work, in your language rather than the database's. Correct anything that's wrong; forget anything it shouldn't have kept."
       >
         <div className="row row--wrap" style={{ marginTop: 16 }}>
           <Pill tone="good">{counts.ACTIVE || 0} current</Pill>
@@ -123,7 +123,7 @@ export default function Knowledge({ onRefresh }) {
 
       <StatsStrip
         always
-        title="What Kivi believes, in numbers"
+        title="What SemanticAI believes, in numbers"
         load={api.memoryAnalytics}
         render={(d) => {
           const typeOrder = ["fact", "event", "task", "preference", "episode"];
@@ -155,7 +155,7 @@ export default function Knowledge({ onRefresh }) {
                   />
                 </div>
                 <div>
-                  <div className="strip__chart-title">What Kivi still believes</div>
+                  <div className="strip__chart-title">What SemanticAI still believes</div>
                   <CompositionBar
                     rows={statusRows}
                     colorFor={(k) => STATUS_COLOR[k] || "#7c7a6e"}
@@ -166,7 +166,7 @@ export default function Knowledge({ onRefresh }) {
 
               <div className="strip__charts">
                 <div>
-                  <div className="strip__chart-title">Who Kivi knows about</div>
+                  <div className="strip__chart-title">Who SemanticAI knows about</div>
                   <BarList rows={d.top_people} formatNote={(r) => `${r.count} memories`} />
                 </div>
                 <div>
@@ -219,10 +219,10 @@ export default function Knowledge({ onRefresh }) {
           }
           emptyBody={
             tab === "upcoming"
-              ? "Meetings and deadlines Kivi hears about in your dictations appear here, grouped by day."
+              ? "Meetings and deadlines SemanticAI hears about in your dictations appear here, grouped by day."
               : tab === "commitments"
-                ? "When you say you owe someone something, Kivi keeps it here until you correct or forget it."
-                : "Kivi learns how you like things written from the way you talk about your own work."
+                ? "When you say you owe someone something, SemanticAI keeps it here until you correct or forget it."
+                : "SemanticAI learns how you like things written from the way you talk about your own work."
           }
         />
       )}
@@ -244,7 +244,7 @@ export default function Knowledge({ onRefresh }) {
 }
 
 // How many memories a card shows before it offers to open in full. Small on
-// purpose: the grid is for scanning who Kivi knows about, not for reading
+// purpose: the grid is for scanning who SemanticAI knows about, not for reading
 // everything it knows.
 const CARD_PREVIEW = 3;
 
@@ -252,7 +252,7 @@ function GroupGrid({ groups, onMutate, kind, onOpen }) {
   if (!groups.length) {
     return (
       <Empty title={`No ${kind} yet`}>
-        Kivi learns about {kind} from your dictations. Import a corpus and process it to see
+        SemanticAI learns about {kind} from your dictations. Import a corpus and process it to see
         them here.
       </Empty>
     );
@@ -402,7 +402,7 @@ function MemoryRow({ memory, onMutate, showType = false, compact = false, bare =
     await onMutate(() =>
       api.correctMemory(memory.id, {
         content: text.trim(),
-        reason: "corrected on the What Kivi Knows screen",
+        reason: "corrected on the What SemanticAI Knows screen",
       }),
     );
     setBusy(false);
@@ -540,8 +540,8 @@ function FlatList({ memories, onMutate, emptyTitle, emptyBody, byDay = false }) 
 }
 
 /**
- * Everything Kivi no longer answers from — replaced, forgotten, or never
- * trusted. It is on screen rather than dropped, because "what did Kivi used to
+ * Everything SemanticAI no longer answers from — replaced, forgotten, or never
+ * trusted. It is on screen rather than dropped, because "what did SemanticAI used to
  * believe, and why did it stop?" is the question this whole system has to be
  * able to answer. Forgetting is reversible; a replacement names its successor.
  */

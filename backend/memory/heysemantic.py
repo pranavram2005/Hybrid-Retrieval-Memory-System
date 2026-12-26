@@ -1,4 +1,4 @@
-"""Hey Kivi: question in, grounded answer out, with its provenance attached.
+"""Hey Semantic: question in, grounded answer out, with its provenance attached.
 
     question
       -> plan_query()        what is being asked, about whom, about what
@@ -59,7 +59,7 @@ class Source:
 
 
 @dataclass
-class HeyKiviAnswer:
+class HeySemanticAnswer:
     question: str
     answer: str
     abstained: bool = False
@@ -166,8 +166,8 @@ def ask(
     top_k: int | None = None,
     persist: bool = True,
     tracer: Tracer | None = None,
-) -> HeyKiviAnswer:
-    """Answer one Hey Kivi question from stored memory."""
+) -> HeySemanticAnswer:
+    """Answer one Hey Semantic question from stored memory."""
     settings = get_settings()
     engine = engine or get_engine()
     user_id = user_id or settings.default_user_id
@@ -295,7 +295,7 @@ def ask(
             ("cited", len(used)),
             ("reason", (reasoning or "-")[:150]),
         ],
-        note="Ordinary code, not a model. It is why 'Kivi does not invent answers' holds "
+        note="Ordinary code, not a model. It is why 'SemanticAI does not invent answers' holds "
         "whichever engine is configured, instead of being a claim about one model on one "
         "day.",
     )
@@ -306,7 +306,7 @@ def ask(
             "provenance",
             "Trace it back to what was said",
             "Each cited memory is walked back to the dictation that produced it, so the "
-            "answer arrives attached to the user's own words rather than to Kivi's "
+            "answer arrives attached to the user's own words rather than to SemanticAI's "
             "paraphrase of them.",
             facts=[
                 ("memories cited", len(sources)),
@@ -329,7 +329,7 @@ def ask(
             },
         )
 
-    answer = HeyKiviAnswer(
+    answer = HeySemanticAnswer(
         question=question,
         answer=result.answer,
         abstained=result.abstained,

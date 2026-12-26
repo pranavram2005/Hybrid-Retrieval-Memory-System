@@ -3,13 +3,13 @@
  *
  * A quiet rail down the left holding the four screens, with the current state
  * of the system at its foot so a reviewer can see at a glance which engine is
- * running and how much Kivi has learned. Routing is a single piece of state -
+ * running and how much SemanticAI has learned. Routing is a single piece of state -
  * four screens do not need a router.
  */
 
 import { useCallback, useEffect, useState } from "react";
 import History from "./pages/History";
-import HeyKivi from "./pages/HeyKivi";
+import HeySemantic from "./pages/HeySemantic";
 import Knowledge from "./pages/Knowledge";
 import Inspector from "./pages/Inspector";
 import HowItWorks from "./pages/HowItWorks";
@@ -17,7 +17,7 @@ import { api } from "./services/api";
 import { ErrorBanner } from "./components/ui";
 
 /**
- * Line icons at 16px on a 1.5 stroke, matching the Kivi desktop app's rail.
+ * Line icons at 16px on a 1.5 stroke, matching the SemanticAI desktop app's rail.
  * Drawn inline rather than pulled from an icon font so they inherit `color`
  * and go green on the current item without a second asset to keep in sync.
  */
@@ -51,8 +51,8 @@ const Icon = {
 
 const SCREENS = [
   { key: "history", label: "history", icon: "clock", hint: "your dictations" },
-  { key: "kivi", label: "hey kivi", icon: "spark", hint: "ask a question" },
-  { key: "knows", label: "memory", icon: "layers", hint: "what Kivi knows" },
+  { key: "semanticai", label: "hey semanticai", icon: "spark", hint: "ask a question" },
+  { key: "knows", label: "memory", icon: "layers", hint: "what SemanticAI knows" },
   { key: "inspect", label: "inspector", icon: "list", hint: "evidence and evaluation" },
   { key: "how", label: "how it works", icon: "route", hint: "the system, in diagrams" },
 ];
@@ -60,9 +60,9 @@ const SCREENS = [
 const KEYS = SCREENS.map((s) => s.key);
 
 function screenFromHash() {
-  // "#/kivi?q=..." -> "kivi": the screen key is everything before the query.
+  // "#/semanticai?q=..." -> "semanticai": the screen key is everything before the query.
   const key = window.location.hash.replace(/^#\/?/, "").split("?")[0];
-  return KEYS.includes(key) ? key : "kivi";
+  return KEYS.includes(key) ? key : "semanticai";
 }
 
 export default function App() {
@@ -72,13 +72,13 @@ export default function App() {
   const [screen, setScreenState] = useState(screenFromHash);
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null);
-  // The rail collapses, the way Kivi's does. Remembered per browser, because
+  // The rail collapses, the way SemanticAI's does. Remembered per browser, because
   // whether you want the navigation visible is a standing preference rather
   // than a per-visit one. Storage can throw in a private window, so it is
   // wrapped and the app opens with the rail showing if it cannot be read.
   const [railOpen, setRailOpen] = useState(() => {
     try {
-      return window.localStorage.getItem("kivi.rail") !== "closed";
+      return window.localStorage.getItem("semanticai.rail") !== "closed";
     } catch {
       return true;
     }
@@ -88,7 +88,7 @@ export default function App() {
     setRailOpen((open) => {
       const next = !open;
       try {
-        window.localStorage.setItem("kivi.rail", next ? "open" : "closed");
+        window.localStorage.setItem("semanticai.rail", next ? "open" : "closed");
       } catch {
         /* the preference simply will not persist */
       }
@@ -109,7 +109,7 @@ export default function App() {
 
   // Arriving on a screen should start at the top of it. The body is what
   // scrolls here, and changing the hash does not reset it, so switching from
-  // the bottom of a long History to Hey Kivi would otherwise open the new
+  // the bottom of a long History to Hey Semantic would otherwise open the new
   // screen already scrolled past its own heading.
   //
   // Jumping rather than smooth-scrolling on purpose: this is a navigation, not
@@ -159,15 +159,15 @@ export default function App() {
           <div className="wordmark">
             {/* Dotless "i" (U+0131) twice, so the tittles can be drawn as green
                 dots rather than inherited from the typeface in text colour.
-                This is Kivi's mark: the word in the serif, the two dots green. */}
-            <span className="wordmark__name" aria-label="kivi">
+                This is SemanticAI's mark: the word in the serif, the two dots green. */}
+            <span className="wordmark__name" aria-label="semanticai">
               k<i className="tittle">&#x131;</i>
               <span className="no-narrow">
                 v<i className="tittle">&#x131;</i>
               </span>
             </span>
           </div>
-          <span className="wordmark__sub">you talk. kivi remembers.</span>
+          <span className="wordmark__sub">you talk. semanticai remembers.</span>
         </div>
 
         <nav className="nav">
@@ -196,7 +196,7 @@ export default function App() {
         <div className="rail__foot">
           {status ? (
             <div className="engine-chip" title="the engine answering, and what it holds">
-              {/* Kivi puts the person here; we put the engine, in the same
+              {/* SemanticAI puts the person here; we put the engine, in the same
                   shape - a round mark, a name, a second line beneath. It is
                   the standing answer to "who is replying to me right now". */}
               <span className="engine-chip__mark" aria-hidden="true">
@@ -230,8 +230,8 @@ export default function App() {
 
         {screen === "history" ? (
           <History onRefresh={refresh} />
-        ) : screen === "kivi" ? (
-          <HeyKivi onRefresh={refresh} />
+        ) : screen === "semanticai" ? (
+          <HeySemantic onRefresh={refresh} />
         ) : screen === "knows" ? (
           <Knowledge onRefresh={refresh} />
         ) : screen === "how" ? (

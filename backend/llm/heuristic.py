@@ -9,7 +9,7 @@ Why it exists
 A reviewer must be able to clone this repository, run one command, and see the
 entire pipeline work — extraction, correction, retrieval, provenance,
 abstention, evaluation — without an API key, a network connection, or a bill.
-Setting `KIVI_LLM_PROVIDER=anthropic` (or openai / gemini) swaps this engine for
+Setting `SEMANTIC_LLM_PROVIDER=anthropic` (or openai / gemini) swaps this engine for
 a real model through the identical interface; nothing else in the system changes.
 
 What it is not
@@ -739,7 +739,7 @@ class HeuristicEngine(ReasoningEngine):
                     value = style.group(1).lower()
 
             # A memory with nobody and nothing named in it is very hard to use
-            # six weeks later, so Kivi trusts it less - and below the threshold
+            # six weeks later, so SemanticAI trusts it less - and below the threshold
             # it is stored as REJECTED rather than acted on.
             if not entities and memory_type == "episode":
                 confidence -= 0.22
@@ -919,7 +919,7 @@ class HeuristicEngine(ReasoningEngine):
                 # so the target is whichever memory it overlaps most, and only
                 # the most recent one when nothing overlaps at all.
                 # If nothing plausibly matches, this correction is about
-                # something Kivi never recorded, and the honest outcome is simply
+                # something SemanticAI never recorded, and the honest outcome is simply
                 # a new memory. Falling back to "the most recent thing in this
                 # slot" silently retires an unrelated one: a push of a Beacon
                 # check-in once superseded "Kenji asked whether key rotation
@@ -960,7 +960,7 @@ class HeuristicEngine(ReasoningEngine):
                 target_memory_id=same_thing[0]["id"],
                 reason=(
                     "two times for what looks like the same appointment, with nothing marking "
-                    "either as current; keeping both so Kivi can say it is unsure"
+                    "either as current; keeping both so SemanticAI can say it is unsure"
                 ),
                 usage=usage,
             )
@@ -989,7 +989,7 @@ class HeuristicEngine(ReasoningEngine):
             target_memory_id=target["id"],
             reason=(
                 f"two different values for {attribute} and nothing marks either as current; "
-                f"keeping both so Kivi can say it is unsure"
+                f"keeping both so SemanticAI can say it is unsure"
             ),
             usage=usage,
         )
@@ -1164,7 +1164,7 @@ def _abstention_sentence(entities: list[str], topic: str | None = None) -> str:
 
 
 def _known_summary(memories: list[dict[str, Any]], entities: list[str]) -> str:
-    """Offer what Kivi *does* know, so an abstention is still useful."""
+    """Offer what SemanticAI *does* know, so an abstention is still useful."""
     if not entities:
         return ""
     relevant = [m for m in memories if _mentions_entity(m, entities[0])][:1]
@@ -1196,7 +1196,7 @@ def _unsupported_tokens(memories: list[dict[str, Any]], tokens: Iterable[str]) -
     Every topic word must be found, not merely one of them. "What is Sarah's
     phone number" and "what are Sarah's revised numbers" share the word
     "number"; requiring only one match makes the first question borrow the
-    second's evidence and answer confidently about something Kivi has never
+    second's evidence and answer confidently about something SemanticAI has never
     heard. Matching is stem-based, so "leads" in a question still finds "lead"
     in a memory.
     """
@@ -1217,7 +1217,7 @@ def _unsupported_tokens(memories: list[dict[str, Any]], tokens: Iterable[str]) -
 
 # A conflict is only worth raising when it is about the thing being asked.
 # Without this scoping, an ambiguous meeting time would derail a question about
-# what the user owes someone - Kivi would announce a disagreement nobody asked
+# what the user owes someone - SemanticAI would announce a disagreement nobody asked
 # about and never give the answer.
 _CONFLICT_ATTRIBUTES_BY_INTENT: dict[str, frozenset[str]] = {
     INTENT_WHEN: frozenset({"meeting_time", "deadline", "meeting_location"}),
@@ -1257,9 +1257,9 @@ def _find_conflict(
         key = normalise(memory.get("subject") or "") if attribute in PERSON_SCOPED_ATTRIBUTES else ""
         groups.setdefault((key, attribute), []).append(memory)
 
-    # A disagreement is only worth raising if it is about the memory Kivi would
+    # A disagreement is only worth raising if it is about the memory SemanticAI would
     # otherwise have answered with. Without this, a stale contradiction buried
-    # at rank seven derails a question it has nothing to do with - Kivi
+    # at rank seven derails a question it has nothing to do with - SemanticAI
     # announces a conflict about Kenji's job title when asked who the finance
     # lead is.
     best_id = memories[0]["id"] if memories else None
@@ -1299,7 +1299,7 @@ _TYPE_ORDER_BY_INTENT: dict[str, tuple[str, ...]] = {
     INTENT_DRAFT: ("preference", "event", "task"),
     # INTENT_WHY is deliberately absent: "why do you think X" is answered by
     # whichever memory actually supports X, and forcing episodes to the front
-    # makes Kivi cite a vaguely related anecdote over the exact commitment.
+    # makes SemanticAI cite a vaguely related anecdote over the exact commitment.
 }
 
 _LEAD_IN: dict[str, str] = {
@@ -1313,7 +1313,7 @@ _LEAD_IN: dict[str, str] = {
 
 
 # How many memories an answer should draw on. A "when is my meeting" question
-# wants one sentence, not a digest of everything Kivi knows about that person.
+# wants one sentence, not a digest of everything SemanticAI knows about that person.
 _ANSWER_WIDTH: dict[str, int] = {
     INTENT_WHEN: 1,
     INTENT_WHO: 1,
@@ -1419,7 +1419,7 @@ def _compose_draft(memories: list[dict[str, Any]], entities: list[str]) -> tuple
         style = "short" if concise else "in your usual style"
         lines += [
             "",
-            f"Kept {style}, following what you told Kivi: "
+            f"Kept {style}, following what you told SemanticAI: "
             f"\"{preferences[0]['content'].rstrip('.')}.\"",
         ]
 
