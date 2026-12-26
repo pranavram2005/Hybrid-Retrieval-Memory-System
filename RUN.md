@@ -453,8 +453,8 @@ python scripts/generate_corpus.py
 ## 11. Full sequence, from a clean clone
 
 ```bash
-git clone https://github.com/pranavram2005/semantic-ai.git
-cd semantic-ai
+git clone https://github.com/pranavram2005/Hybrid-Retrieval-Memory-System.git
+cd Hybrid-Retrieval-Memory-System
 
 python -m venv .venv && .venv\Scripts\activate     # Windows
 pip install -r requirements.txt
